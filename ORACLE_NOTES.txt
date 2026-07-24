@@ -1,0 +1,7292 @@
+Create:Syntax:
+creat table table_name(field_name data_type constraint constraint_name constraint_type,
+....field_name data_type constraint constraint_name constraint_type);
+Eg:
+create table emp200(empno number(4) constraint emp200_pk primary key,ename varchar2(10));
+Data_types in SQL:
+1.number related:
+a.number(p)..Integer type
+b.number(p,s)..Float type
+p..precision
+s:scale
+2.Character Related:
+a.Char(n)..fixed Length data type eg:CHAR(10)..RAME......10BYTE..max_size(2000byte)
+b.varchar2(n)..Variable length data type eg:varchar2(10)..SAI 3BYTES..max_size(4000bytes)
+c.Long..Max_size 2GB
+d.Clob:Max_size 4GB
+a.nchar(n)
+b.nvarchar2(n)
+c.nclob
+Date & Time Related:
+a.Date..Default date..DD_MON_YY_YYYY
+b.Timestamp:HOURS:MINUTES:SECONDS:MILLI SECONDS
+Binary Related:
+a.BFile..STORE PATH
+b.Blob..LARGE PATH
+
+*There are used for character data type.
+a.strings are used in singal quoto.
+b.It accept letter(a_z,A_Z,0_9 & special symbols &@#..etc.
+
+Constraints provide by SQL:
+a.Primary Key
+b.Unique
+c.Not Null
+d.Check
+e.Default
+f.References(Foreign key)
+
+a.Primary key:
+*Should not Accept dublicate values .
+*should not accept null values.
+b.Unique:
+*Should not Accept Dublicate values
+*Sholud Accept Null values
+c.Not Null:
+*Should not Accept null values
+*should Accept Dublicate values
+d.Check:
+*User should write the condition
+*Based on condition it should Accept the values.
+Eg:check(m1>=0 and m1<=100)
+e.Default:
+*Is used to apply Default values to a the column
+f.Reference(Foreign key):
+Foreign Key refers to primary key values another table.
+
+Inserting null values in a Table:
+*null is a values
+* Blank/Empty
+2 ways inserting null values:
+a.using null keyword
+b.By inserting limited column values
+
+*select * from all_constraints;
+*select * from user_constraints;
+
+Primary key:
+Eg:Create table emp315(empno number(4) constraint emp315_pk primary key,ename varchar2(10));
+Unique:
+Eg:create table emp316(empno number(4) constraint emp316_pk primary key,ename varchar2(20) constraint emp316_uk unique);
+Not Null:
+Eg:create table emp318(empno number(4) constraint emp318_pk primary key,ename varchar2(30) constraint emp318_un unique,job varchar2(20) constraint emp318_nn not null);
+Check
+Eg:create table emp319(empno number(4) constraint emp319_pk primary key,ename varchar2(20) constraint emp319_un unique,job varchar2(20) constraint emp319_nn not null,sal number(6,2) check(sal>=3000 and sal<=10000));
+Default
+Eg:create table emp229(empno number(4),ename varchar2(20),ccity varchar2(20) default('vizag'));
+References(Foreign key)
+Eg:create table emp1(empno number(4),ename varchar2(20),deptno number(2) references dept1(deptno));
+constraints:
+a.select * from user_constraints;--user constraints 
+b.select * from all_constraints;--all users constraints
+Alter command:
+Used to change the structure of the table
+a.add column
+b.drop column
+c.rename column
+d.rename constraint
+e.modify the field size
+f.disable constraint
+g.enable constraint
+h.add constraint
+i.drop constraint
+a.add column
+eg1:alter table cust100 add(deptno number(2));
+eg2:alter table cust100 add(age number(2),gender char(1));
+b.drop
+eg1:alter table cust100 drop(gender);
+eg2:alter table cust100 drop(deptno,age);
+c.Rename
+eg:alter table cust100 rename column cid to custid;
+h.add constraint
+eg:alter table cust100 add constraint cust100_pk primary key(cid);
+d.rename constraint
+eg:alter table cust100 rename constraint cust100_pk to cust200_pk;
+e.modify field size
+eg:alter table cust100 modify(cid number(6));
+f.disable constraint
+eg:alter table cust100 disable constraint cust200_pk;
+g.enable constraint
+eg:alter table cust100 enable constraint cust200_pk;
+i.drop constraint
+eg:alter table cust100 drop constraint cust200_pk;
+*References:
+Eg:create table course1(cid number(4),cname varchar2(20));
+*create table student1(sid number(4),sname varchar2(20),cid number(4));
+*alter table course1 add constraint course1_pk primary key(cid);
+*alter table student1 add constraint student1_fk foreign key(cid) references course1(cid);
+Create user:
+create user oracle6am identified by nareshit still valid 11g.
+After 12'c cloud concept
+two types:
+a.common user
+b.Local user
+user name:
+Log in as DBA
+sys as sysdba
+password:
+eg:create user c##oracle9pm identified by tarak123;--common user
+
+create user oracle9pm identified by tarak123--error
+Prefix user name with c##--common user;
+Access:grant all privileges to c##oracle9pm;
+
+Two types:
+a.column level constraints
+1.primary key,2.unique,3.not null,4.default,5.check,6.References(Foreign key)
+b.Table level constraints
+1.primary key,2.Unique,3.Check,4.References(fk)
+*select constraint_name from user_constraints;
+1.Drop Command:
+2.Flashback Command:
+3.Purge Command:
+Notes:In oracle10g recyclebin futures add.
+Recyclebin concept:
+Drop:
+syntax to Drop Table
+1.Drop table <Table_name>;
+Eg:drop table emp2;
+when drop the table go to recyclebin;
+*show recyclebin
+orginal_name is user_recyclebin
+2.Flashback command:
+Used to recollect the dropped table
+syntax to flashback the table
+Flashback table <table_name> to before drop;
+Eg:Flashback table emp2 to before drop;
+3.Purge command:
+used to delete the table from recyclebin.
+syntax:
+Purge table <Table_name>;
+Eg:
+drop table emp2;
+purge table emp2;
+or drop table emp2 purge;
+*purge recyclebin;
+create table t1(f1 number(4),f2 varchar2(20));
+drop table t1;
+create table t1(f3 number(4),f4 varchar2(30));
+*flashback table t1 to before drop--error original name already used.
+*flashback table t1 to before drop rename to t1_old;
+6.Rename Command:
+*syntax:
+Rename <old_table_name> to <New_table_name>;
+Eg:rename emp2 to emp3;
+7.Trunacte command:
+*syntax:
+truncate table <table_name>;
+Eg:truncate table emp3;
+Note:To delete all records from table,use truncate with autocommit;
+TCL :
+a.Rollback command(undo)
+Used to cancel the transaction
+b.Commit command
+Used to make the changes perment
+Save the transaction.
+c.Save point command
+*DDL Commands 
+are auto committed.
+*DDL Query =DDL command+commit.
+*create table t1(f1 number(4),f2 varchar2(10));
+*insert into t1 values(1001,'aaa');
+*Rollback;
+insert into t1 values(1002,'bbb');
+*commit;
+c.Savepoint
+insert into t1 values(1002,'bbb');
+savepoint aaa;
+insert into t1 values(1003,'ccc');
+savepoint bbb;
+insert into t1 values(1004,'ddd');
+rollback to bbb;
+
+Note:We can complete information from table in 2 ways:
+Using delete command
+Using truncate command
+
+Delete :
+*we can delete singal record or multi records.
+*not auto commited.
+*Slower then truncate
+*Because it delete record wise
+
+Truncate :
+*we can delete all records but we cannot delete singal record.
+*auto commited
+*performance faster then delete
+*Because it delete page wise;
+Trunacte Command:
+Eg:truncate table t1;
+*DML COMMANDS:
+Note:
+*Data manipulation Language
+*are not auto committed
+*all these oprations will be done on instance
+*It deals with data.
+a.Insert 
+b.update
+c.delete
+d.insert all
+e.merge
+1.Operators in SQL:
+Note:Operators
+* Is a symbol or keyword
+*Used to perform operations like arithmetic or logical operations.
+a.Arithmetic
++,-,*,/
+b.Relational or Comaparison :
+>,>=,<,<=,=,
+!= or <> or^=---not equal
+c.Logical 
+and or not
+c.Other:
+BetweenAnd,Not between and,Like,not like,Is null,Is not null,in,
+||---concatenation operator.
+d.Set:
+Union,Union all,Intersect,minus
+
+Update Command:
+used to modify the records.
+syntax:
+update <table_name> set <field_name>=<values>[,<filed_name>=<values>,...where <condition>];
+*we can perform calculations using update command.
+*In sql Max we can create 1000 columns only.
+create table student(sid number(4),sname varchar2(10),m1 number(4),m2 number(4),m3 number(4));
+*insert into student values(1001,'aaa',50,60,70);
+*insert into student values(1002,'bbb',40,35,80);
+*update student set total=m1+m2+m3;
+*update student set average average=(m1+m2+m3)/3;
+insert into student(sid,sname,m1,m2,m3) values(&sid,&sname,&m1,&m2,&m3);
+update student set total=m1+m2+m3,average=(m1+m2+m3)/3 where total is null and average is null;
+*create table employee(empno number(4),ename varchar2(10),job varchar2(20),sal number(7,2),ta number(7,2),da number(7,2),hra number(7,2),gross number(7,2));
+*insert into employee(empno,ename,job,sal) values(&empno,&ename,&job,&sal);
+*update employee set ta=sal*0.1,da=sal*0.2,hra=sal*0.3;
+*alter table employee add(pf number(7,2));
+*update employee set gross=sal+ta+da+hra-pf;
+*Note SQL is not case sensitive we can small letters & capital letters but 
+data in table is case sensitive.
+eg:
+update emp set sal=sal+sal*0.1 where job='manager';
+0 rows updated
+update emp set sal=sal+sal*0.1 where job='MANAGER';
+4 rows update;
+*update employee set sal=sal+sal*0.1 where sal>=3000 and sal<=5000;
+*update emp set sal=sal+sal*0.1 where job in('MANAGER','CLERK');
+*update emp set sal=sal+sal*0.1 where job not in('MANAGER');
+*Note:-hyphen,_underscore;
+*Note: Like
+Wild card characters
+%=>replaces any number of characters
+_=>replaces singal characters
+*update emp set sal=sal+sal*0.1 where ename like'S%';
+*update emp set sal=sal+sal*0.1 where ename like '_L%';
+*update emp set sal=sal+sal*0.1 where hiredate like'%81';
+*update emp set sal=sal+sal*0.1 where hiredate>='01-JAN-1982' AND hiredate<='31-DEC-1983';
+*update emp set sal=sal+sal*0.1 where (sysdate-hiredate)/365>=40;
+*update emp set sal=&sal where empno=&empno;
+*Delete command:
+a.syntax:
+delete from <table_name> [where <condition>]
+*Note:we can delete singal record
+*we can delete set of records
+*we can delete all records;
+Eg:delete from emp2 where empno=7902;
+*delete from emp2 where empno in(7900,7934);
+*delete from emp2;
+*Flashbacking Data:
+*Note:
+*Featute introduced in 10g onwards.
+*We write flashback query.
+*Flashback query returns fast data.
+*is used to recollect fast data which was exist some times ago.
+*"as of" clause
+*select * from emp2 as of timestamp(sysdate-interval '15' minute);
+*insert into emp2 select * from emp2 as of timestamp(sysdate-interval '15' minute);
+*Note:Parameter
+Undo_retention=>900 seconds
+[default value]
+we want change log as DBA
+user:system
+Password:tarak123
+show parameters;
+Eg:alter system set undo_retention=4000;
+*Replication:
+The process of creating and maintaining duplicate data base objects like tables,indexes,synonyms etc.
+*duplicate copy=Replica
+*Same customer table we maintain in another location.
+*Advantages of Replication
+a.more avaiblity 
+b.It improves performance
+c.Reduce the network traffic .
+
+*Centralized Database--small organization
+*Distributed Database
+Replcation Required
+
+Replication:
+Note:Creating table from existing table.
+Eg:syntax:
+create <table_name> as <select Query>;
+Eg:create table emp2 as select * from emp;
+Note:Replication with specific rows & specific columns.
+*create table emp2 as select ename,job,sal,deptno from emp where job in('MANAGER','CLERK');
+*create table emp3 as select empno,ename,sal,job from emp where job in('CLERK','MANAGER');
+*create table emp4 as select * from emp where sal>100000;
+*Note:Any false condition we can write with records.
+Notes:creating table from one user to another user.
+Log as DBA
+user_name:system
+p.w:tarak123
+Eg:Create table c##oracle9pm.emp1 as select * from c##oracle6am.emp;
+04-09-2022:
+*Insert command:
+Notes:
+a.Is used inserting records into tables.
+b.Inserting singal records
+c.Inserting multiple records using parameters.
+d.Inserting records in limited columns by using orders.
+e.Inserting others tables records.
+Eg:Create table emp255(empno number(4),ename varchar2(10),job varchar2(10),sal number(7,2),deptno number(2));
+a.insert into emp255 values(1001,'aaa','MANAGER',5000,10);
+b.insert into emp255 values(&empno,&ename,&job,&sal,&deptno);
+c.insert into emp255(empno,ename,deptno) values(1002,'bbb',20);
+d.create table 256 as select * from emp255 where empno=1111;
+e.insert into emp256 select * from emp255;
+
+*Insert all & Merge command:
+Notes:Insert all & Merge introduced in 9i Version onwards.
+a.Insert all:=
+*Used to insert multi records in multi tables.
+*syntax:insert all
+into <table_name> values(<value1>,....)
+into <table_name> values(<value1>,....)
+......................................
+<select * from dual>;
+Eg:create table c1(f1 number(4),f2 varchar2(10),f3 number(4));
+*create table c2(f4 number(4),f5 varchar2(10),f6 number(4));
+*insert all
+into c1 values(1001,'aaa',10)
+into c2 values(1002,'bbb',20)
+select * from dual;
+b.Merge Command:
+Notes:Merge introduced oracle 9i onwards.
+*Used to merge the replica
+*Update+insert
+*To merge one table records into another table based on condition.
+*Syntax:
+Merge into <Target_Table_name> <alis>
+using <source_Table_name> <alis>
+on <condition>
+when matched then update
+when not matched then inserted;
+
+Eg:merge into cust10 t
+using cust11 s
+on(t.f1=s.f4)
+when matched then
+update set t.f2=s.f5,t.f3=s.f6
+when not matched then
+insert values(s.f4,s.f5,s.f6);
+
+4.ACL:Accessing control Language
+a.Grant:=Used give permission on Tables to users.
+b.Revoke:=Used to cancel the permission from users.
+Note:
+*Two types of users:
+a.common user
+b.Local user
+Creating users
+Log in as DBA
+Username:system
+password:tarak123
+*syntax for user creating:
+create user <user_name> identified by <password> default tablespace <tablespace_name> quota <memory> on <tablespace_name>;
+Eg:create user c##tarak123 identified by tarak123 default tablespace users
+quota unlimited on users;
+*create user c##tarak143 identified by tarak143 default tablespace users
+quota unlimited on users;
+a.Grant connect to c##tarak123,c##tarak143;
+grant connect,resource to c##tarak123,c##tarak143;
+grant all privileges to c##tarak123,c##tarak143;
+*select * from all_users;
+Note:Every user is also called also called schema.
+*Desc all_users;
+*select username from all_users;
+*Note:Owner or DBA can give permission to other users.
+c##tarak123:
+grant connect,resource to c##tarak123,c##tarak143;
+eg:create table std(sid number(4),sname varchar2(10));
+insert into std values(&sid,&sname);
+grant select on std to c##tarak143;
+grant all on std to c##tarak143;
+
+c##tarak143:
+Eg:select * from c##tarak123.std;
+a.Grant Command:
+Note:Is used to give all permission to other users.
+*Owner of the table or DBA can give the permission to other users.
+*syntax:
+Grant <privileges_list> on <table_name> to <user_list>/public;
+*grant all on std to c##user143 with grant option;
+*grant all on c##user123.std to c##tarak123;
+*grant all on std to public;
+
+b.Revoke:
+*Note:Is used to cancel all permissions from other user.
+Syntex:Revoke <privileges_list> on <table_name> to <user_list>;
+Eg:revoke all privileges from c##tarak123,c##tarak143;
+*revoke all on std from c##user143;
+*revoke all on std from public;
+1.Forgetting Password:
+a.Change password
+Note:Log in as DBA
+Username:SYSTEM
+Password:tarak123
+Eg:alter user c##user123 identified by tarak123;
+*if we want to change admin password
+Note:
+connect sys as sysdba
+Password:
+connected
+eg:alter user system identified by tarak143;
+*drop user c##user143;
+6.TCL:=Transaction control Language:
+Note:Transaction control Language deals with transactions check balance.
+*Transaction must be successfully completed or aborted.
+TCL:
+a.Rollback
+b.Commit
+c.Savepoint
+
+*create table std123(f1 number(4),sname varchar2(10));
+Commit:
+Eg:
+*insert into std123 values(1001,'aaa');
+commit;
+Rollback:
+Eg:
+*insert into std123 values(1002,'bbb');
+Rollback;
+*Savepoint
+`savepoint aaa;
+*insert into std123 values(1002,'bbb');
+savepoint bbb;
+*insert into std123 values(1003,'ccc');
+savepoint ccc;
+Rollback to ccc;
+rollback to bbb;
+05-09-2022:
+6.DRL or DQL Command:Data retrieval Langauage or Data Query Language
+Note:Used to retrieve the data.
+Retrieve =Opening existing data.
+*Syntax:
+select [Distinct] <column_list>/* from <Table_Name>
+[where <condition>
+[Group by <column_list>
+[Having <group_condition>
+[Order by <column_list> ASC/DESC];
+Note:
+*select clauses:=used to specify the column list
+*From clauses:=Used to specify the Table list
+*Where Clauses:=Used to write the condition
+*Note:
+Q:Displaying all columns & all records of emp:
+A:select * from emp;
+Q:Displaying specific columns empno,ename,job,sal?
+A:select empno,ename,job,sal from emp;
+Q:Display specific rows & columns:
+Display employee record where name is JAMES.
+A:SELECT * FROM EMP WHERE ENAME='JAMES';
+Q:Display sal between 2000 and 3000
+A:select * from emp where sal>2000 and sal <3000;
+Q:Display record employees join in 1981?
+A:select * from emp where hiredate>='01_JAN_1981' AND hiredate<='31_DEC_1981';
+Or
+select * from emp where hiredate like '%81';
+Q:Name have 4 characters.
+*select * from emp where ename like '____';
+Q:Display whhose name having _?
+*select * from emp where ename like '%\_%' escape '\';
+*Display whose name having %?
+*select * from emp where ename like '%\%%' escape '\';
+
+1.Built_in function/Predefined Functions:
+Categories of functions:
+a.Group [Aggregate] Functions
+b.Numeric Functions
+c.String Functions
+d.Date & Time Functions
+e.Conversion Functions
+f.Miscellaneous Functions
+
+a.Group[Aggregate] Functions:
+Note:Used to work with set of values:
+*sum()
+*avg()
+*max()
+*min()
+*count()
+
+1.Sum():
+Note:Used to find sum of values of a column.
+2.avg():
+Note:Used to find average of set of values of column.
+3.max():
+Note:Used to find max value of column.
+4.Min():
+Note:Used to find min value in a column.
+5.Count():
+Note:Used to count number of records 
+*Eg:
+Q:Find sum of salaries of employees.
+A:select sum(sal) from emp;
+*select sum(sal) "sum of salaries" from emp;
+*select avg(sal) from emp;
+*select max(sal) from emp;
+*select min(sal) from emp;
+*select count(*) from emp;
+*select sal*12 "annual salary"from emp;
+Q:Calculate TA,HRA,TAX,GROSS of employees
+TA=>0.1
+HRA=>0.2
+TAX=>0.1
+Gross=>sal+ta+hra-tax
+A:select empno,ename,sal,sal*0.1 ta,sal*0.2 hra,sal*0.1 tax,sal+sal*0.1+sal*0.2-sal*0.1 gross from emp;
+*select ename,sal from emp where sal=(select max(sal) from emp);
+*select ename,sal from emp where sal=(select min(sal) from emp);
+*select ename,sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp));
+*select ename,sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp where sal<(select max(sal) from emp)));
+*select ename,sal from emp where sal=(select min(sal) from emp);
+*select ename,sal from emp where sal=(select min(sal) from emp where sal>(select min(sal) from emp));
+
+Date:08_09_2022
+2.Numeric Function:
+a.sqrt()
+b.power()
+c.mod()
+d.abs()
+e.sign()
+f.trunc()
+g.round()
+h.Ceil()
+i.Floor()
+j.Log()
+k.Ln()
+L.Sin()
+M.Cos()
+N.Tan()
+*sqrt():=
+Note:Used to find the square root values.
+Eg:select sqrt(100) from dual;
+*Power():=
+Note:Used to find power values.
+Eg:select power(5,2) from dual;
+*mod():=
+Note:Is used to get reminder values.
+Eg:select mod(5,2) from dual;
+*Dual:=
+Note:Dual is dummy table or tempary table used to work with non data base values.
+*abs():=
+Note:Used to get absolute values.
+*select abs(5),abs(-5) from dual;
+*Sign:=
+Note:Is used to know sign of the number.
+To check weather it is +ve or -ve or zero.
+*eg:select sign(-1),sign(2),sign(0) from dual;
+*Log():=
+Note:Used to find the Logarithamic values.
+Eg:select log(10,10) from dual;
+*Ln():=
+Note:Used to natural Logarithmic values.
+eg:select ln(10) from dual;
+*Sin():=To find sine values.
+*Cos():=to find Cosine values
+*Tan():=to find Tangent values
+Eg:select sin(90*3.14/180) from dual;
+Eg:select cos(0*3.14/180) ,tan(45*3.14/180) from dual;
+*Trunc():=
+Note:Is used to remove the decimal places.
+syntax:=
+Trunc(<number>,[decimal placed])
+Eg:select trunc(1245.8985,2) from dual;
+Eg:select trunc(89851.1245) from dual;
+*Round():Used to get rounded values.
+0.5 or above it takes upper value as rounded values.
+0.5< Lower value as rounded values.
+Eg:select round(123.456) from dual;
+Eg:select round(123.5678) from dual;
+Eg:select round(456.654,2) from dual;
+Eg:select trunc(runs/matches) from player;
+*Ceil:Used to get upper nearest values.
+Eg:select ceil(156.235) from dual;
+*Floor:=Used to lower nearest values.
+Eg:select floor(258.5689) from dual;
+syntax:
+floor(<number>);--02-01-2023
+
+3.String Functions:
+a.Upper()
+b.Lower()
+c.Initcap()
+d.Length()
+e.Concat()
+f.Substr()-----
+g.Instr()---
+h.Lpad()
+i.Rpad()
+J.Ltrim()
+k.Rtrim()
+L.trim()
+m.Ascii()
+n.Chr()
+O.Replace()
+p.Translate()
+q.Soundex()
+r.Reverse()
+*upper():=
+Note:Is used to convert string to upper case .
+syntax(<string>);
+eg:select upper('rani') from dual;
+`*Lower():=
+Note:Is used convert string to lower case.
+eg:select lower('Pawan') from dual;
+eg:update emp set ename=lower(ename);
+eg:update emp set ename=upper(ename);
+*Note :In SQL data is case sensetive.
+Date:09_09_2022
+c.Initcap()
+Note:Initial Capital letter
+Used to get first letter in word as capital letter.
+Eg:select initcap('tarak') from dual;
+*update player set pname=initcap(pname);
+d.Length:
+Syntax:
+Length(<string>);
+Eg:select length('ramu') from dual;
+*select * from emp where length(ename)=4;
+e.Concat():
+Note:Used to concatenate 2 strings.
+Syntax:
+Concat(<string1>,<string2>);
+Eg:select concat('tarak','reddy') from dual;
+*select concat(concat('Tarak',' '),'Reddy') from dual;
+*update player set pname=concat(concat(pname,' '),pname2);
+f.Substr():
+Note:Used to get sub string from the string.
+syntax():
+Substr(<strig>,<position>[,<number of charactor>])
+eg:substr('raj kumar')
+           123456789
+eg:select substr('raj kumar',5) from dual;----------------14-01-2023
+eg:select substr('raj kumar',1,3) from dual;
+Note:Position can be given as -ve also.
+-ve position =>from right side.
++ve position => from left side.
+eg:select substr('raj kumar',-5,3) from dual;
+*select 'raj'||'kumar'||'varma' from dual;
+*select substr(ename,1,3)||substr(empno,-3,3)||'@naresh.com' from emp;
+*update emp set email=substr(ename,1,3)||substr(empno,-3,3)||'@nareshit.com';
+*select ename from emp where upper(substr(ename,1,1))='S';
+*select * from emp where upper(substr(ename,-2,2))='RD';
+*select * from emp where substr(ename,1,1)=substr(ename,-1,1);
+g.Instr():
+Note:Used to know the position of the sub string.
+syntax
+Instr(string,substring(,position,occurance));
+*eg:select instr('this is his wish','is') from dual;
+*select instr('this is his wish','is',5,2) from dual;
+*select instr('this is his wish','is',-4,2) from dual;
+*select ename from emp where instr(ename,'SM')>0; 
+g.Lpad();
+h.Rpad();
+*Lpad():
+Note:Used to fill specified char from left side.
+Syntax:
+Lpad(string,size[,char(s)]);
+Default char=> ' ' or space
+eg:select lpad('tarak',10,'*') from dual;
+*Rpad():
+Note:Used to fill specified char from right side
+syntax
+Rpad(string,size[,char(s)]);
+eg:=select rpad('pawan',10,'*') from dual;
+*select 'sai'||Lpad('raju',10) from dual;
+*select 'pawan'||rpad('kalyan',10)||'powerstar' from dual;
+i.Ltrim():
+j.Rtrim():
+k.Trim():
+*Ltrim():
+Note:used to remove specified chars from left side.
+Syntax:
+Ltrim(string[,set])
+Ex:
+eg:Ltrim('   raju') remove left side chars
+default cahr=>Space
+*select ltrim('     pawan') from dual;
+*select ltrim('0000005001231122','0') from dual;
+*select rtrim('5001234567890000','0') from dual;
+*select ltrim('     tarak')||'reddy' from dual;
+*select 'gujji'||rtrim('   tarak    ')||'reddy' from dual;
+k.Trim():
+Note:We can remove both side left side ,right side chars.
+syntax:
+*Trim(both|leading(trailing char from string);
+Eg:select trim('    tarak    ')  from dual;
+*select trim(both '@' from '@@@@tarak@@@@') from dual;
+*select trim(Leading '@' from '@@@@pawan@@@@') from dual;
+*select trim(trailing '@' from '@@@@sachin@@@@') from dual;
+*select rtrim(email,'@nareshit.com') from emp;
+L.Replace():
+Note:Used to replace the search string.
+Syntax
+replace(<string>,<search string>[,<replacement string>]);
+Default char=> null
+eg:select replace('hello','o') from dual;
+*select replace('raj kumar','raj','sai') from dual;
+*select replace('abcabcaaabbbcccabcabcabc','abc','xyz') from dual;
+m.Translate():
+Note:Used to translate from one set of char to another set of chars.
+Every corresponding char will be translated.
+Eg:select translate('abcabcaaacccbbbabcabc','abc','xyz') from dual;
+Eg:select ename,translate(sal,'0123456789',')!@#$%^&*(') from emp;
+n.ASCII():
+O.Chr():
+p.Soundex():
+q.Reverse():
+*ASCII():
+Note:Used to ASCII() value of specified char.
+eg:select ASCII('A') from dual;
+*select ASCII('z') from dual;
+r.CHR():
+Note:It is used to get char of specified ascii values.
+Eg:select CHR(65) from dual;
+s.Soundex():
+eg:smyth.
+eg:select * from emp where soundex(ename)=soundex('SMYTH');
+t.Reverse():
+eg:reverse('ramu')
+umar
+Eg:select reverse('RAMU') from dual;
+11_09_2022:
+4.Conversion Functions:
+Note:To convert data from one type to another.
+a.Number to Char
+b.Char to Number
+c.Char to date
+d.Date to char
+*There are 2 type of conversions:
+*Implicit Conversion
+*Explicit Converseion
+eg:select 100+100 from dual;
+*select 100+'200' from dual;
+*select * from emp where empno='7782';
+Note:Oracle recommending that don't use implicit conversion where ever conversion is required do explicit conversion.
+*Implicit Conversion=>Programs are used to perform the conversion explicitly.
+*Conversion date to string:
+To_char():
+Used to convert Date values to strings.
+*Syntax:
+To_char(Date[,format]);
+*Oracle Default Date Format:DD_MON_YY
+dd/mm/yyyy
+mm/dd/yyyy
+
+*S.NO	FORMATS	PURPOSE	                   EX
+1	DD	Date 2 digits day in Month	23,11
+2	D	Day number in week	     1-sun,7-sat
+3	DDD	Day no. in the year	  256
+4	DY	Week Day Name	          sun,mon
+5	day	Week day full name	  Sunday
+6	mm	Month Number	          05…12
+7	mon	Month name(3char)	   Jan,feb
+8	month	Month full name	january
+9	MONTH	FULL MONTH NAME IN CAPITAL LETTER	JANUARY
+10	yy	year 2 digits	              20    21   18
+11	yyyy	year in 4 digits	      2020
+12	y	year in one digit	     0    1            
+13	yyyy	year in 3 digits	     020      021
+14	cc	century century number	     21     20
+15	q	quarter number  q1-jan-mar,q2-apr-jun,q3-jul-sep,q4-oct-dec	1     2      3      4
+16	AD OR BC	to get ad year or bc year	    ad
+17	hh/hh12	12 hour format	10am 03pm
+18	hh24	24 hours format	14
+19	AM/PM	to get am or pm	               am   pm
+20	mi	minutes	                20            05    10
+21	ss	seconds	              10    20
+22	year	year in words	     twenty twenty
+*select * from emp where to_char(hiredate,'dd')='17';
+*select * from emp where to_char(hiredate,'d')='2';
+*select to_char(sysdate,'ddd') from dual;
+*select to_char(hiredate,'day') from emp where trim(to_char(hiredate,'day'))='sunday';
+*select * from emp where to_char(hiredate,'mm')='05';
+*select * from emp where to_char(hiredate,'mon')='may';
+*select * from emp where trim(to_char(hiredate,'month'))='may';
+*select * from emp where trim(to_char(hiredate,'MONTH'))='MAY';
+*select to_char(sysdate,'yy') from dual;
+*select to_char(sysdate,'yyyy') from dual;
+*select to_char(sysdate,'cc') from dual;
+*select to_char(sysdate,'q') from dual;
+*select to_char(sysdate,'AD') from dual;
+*select to_char(sysdate,'BC') from dual;
+*select * from emp where to_char(hiredate,'dy')='sun';
+b.Converting string to date:
+syntax:
+to_date(string[,format]);
+Eg:select to_date('20_december_2021') from dual;
+*select sysdate+10 from dual;
+*select to_date('24_aug_2022')+10 from dual;
+*select to_date('25-dec-2021')-10 from dual;
+*select to_char(to_date('24-oct-1992'),'day') from dual;
+*insert into emp(empno,ename,hiredate) values(1001,'aaa',to_date('15_aug_2021'));
+c.Converting number to char:
+syntax:
+To_char(number[,format]);
+Formats:
+0=>fills 0s
+9=>digits
+L=>Currency symbol
+C=>Currency name
+,=>Thousand separate
+.=>Decimal places
+Eg:select to_char(1234,'9,999') from dual;
+*select to_char(1234,'9,999.99') from dual;
+*select to_char(1234,'L9,999.99') from dual;
+*select to_char(1234,'C9,999.99') from dual;
+*select to_char(12345,'0000000') from dual;
+*select to_char(sal,'L9,999.99') from emp;
+*select ename,to_char(sal,'C9,999.99') from emp;
+Note:we will get currency name & currency symbol name 
+v$nls_parameters.
+NLS=>National Language support
+*select * from v$nls_parameters;
+*alter session set NLS_TERRITORY='INDIA';
+*select to_char(sal,'C9,999.99') from emp;
+*alter session set nls_currency='RS';
+*select to_char(sal,'L9,999.99') from emp;
+Note:Only we can use this changes in this session only.
+*To_char:Notes:
+*Can be used to convert number to string.
+*Can also be used to convert date to string.
+*Getting number in different format.
+*Getting date in different format.
+*To_date:note
+*to convert string to date.
+to_date('12_dec_2021')
+to_date('12_december_2021')
+*select to_date('12/10/2021','dd/mm/yyyy') from dual;
+*To_number:Note:
+*Used to convert string(number string) to number
+*to_number('123')=>123
+*select 1000+'1000' from dual;--'1000' string Implicity conversion done by Oracle.
+*select 1000+'1,000' from dual---error.
+*select 1000+to_number('1,000','9,999') from dual;
+*select 1000+to_number('1,000.00','9,999.99') from dual;
+5.Date Functions:
+a.sysdate()
+b.Add_months()......................15-01-2023
+c.Last_day()
+d.Next_day()
+e.Months_between()
+a.sysdate():
+eg:select sysdate from dual;
+eg:select to_char(sysdate,'dd_mm_yyyy hh:mi:ss am') from dual;
+12_09_2022;
+b.Add_months:
+Note:Used to add months to date or substract months from date.
+*add_months(date,number of months)
+*add_months(sysdate,2)
+*add_months(sysdate,-2)
+q1.Display emp who joined today.
+q2.Display emp who joined yesterday.
+q3.Displaying emp records who joined one month ago on same date.
+q4.Display emp records who joined 1 year ago on same date.
+*select * from emp1 where to_char(hiredate,'DD_MON_YYYY')=to_char(sysdate,'DD_MON_YYYY');
+*select * from emp1 where to_char(hiredate,'DD_MON_YYYY')=to_char(sysdate-1,'DD_MON_YYYY');
+*select Last_day(sysdate) from dual;
+*select * from emp1 where trunc(hiredate)=trunc(add_months(sysdate,1));
+*select * from emp1 where to_char(hiredate)=to_char(add_months(sysdate,-1));
+13_09_2022;
+*Add_months:
+Eg:select add_months(sysdate,1) from dual;
+*select last_day(sysdate) from dual;
+*select * from sales where dateid=trunc(add_months(sysdate,12));
+c.Last_day():
+*Used to get last day in the month of specified date.
+*select last_day(sysdate) from dual;
+*select last_day(add_months(sysdate,1)) from dual;
+*select last_day(add_months(sysdate,-1)) from dual;
+*select next_day(last_day(sysdate)+1,'sun') from dual;
+*select to_char(last_day(sysdate)+1) from dual;
+*select to_char(last_day(add_months(sysdate,-2))+1) from dual;
+*select to_char(last_day(sysdate)+1) from dual;
+*select to_char(last_day(add_months(sysdate,-1))+1) from dual;
+d.Months_between()
+Note:to get months between 2 dates
+Q:find experience of employee months between(sysdate,hiredate)
+*select ename,hiredate,trunc(months_between(sysdate,hiredate)/12) expeience from emp;
+18_09_2022;
+6.Miscellaneous functions(Others functions):.........................04-05-2023
+a.User
+b.uid
+c.Greatest
+d.Least
+e.vsize
+f.NVL()
+g.NVL2()
+h.rank()
+i.dense_rank()
+j.row_number()
+*To get current user name.We use user().
+eg:select user from dual;
+*to get current UID function.
+eg:select uid from dual;
+*Greatest()
+Note:Used to find max value in specified number.We can find greatest value in row.
+eg:select greatest(1000,2000) from dual;
+*select greatest(m1,m2,m3) from student;
+*Least()
+Note:to find least value from specified row.
+eg:select least(m1,m2,m3) from student;
+*vsize()
+Note:to know the size of the value.
+eg:select vsize('tarak') from dual;
+*select vsize('12345') from dual;
+*NVL():
+Note:Used to replace null value with another value.
+*select nvl(null,0) from dual;
+*select nvl(null,0)+100 from dual;
+*select ename,sal,nvl(comm,0)+sal "total salary" from emp;
+*Note:=NVL(first,second)
+*NVL(100,0)=>returns first=>100
+*NVL(null,0)=>returns second=>0
+*select nvl(100,200) from dual;
+*select nvl(null,200) from dual;
+*select ename,sal,comm,nvl(to_char(comm),'n/a') from emp;
+*select sname,m1,nvl(to_char(m2),'AB') from student;
+*Note:Data type should match.
+*NVL2():
+Note:
+used to replace null & not null values
+eg:NVL2(first,second,third)
+*NVL2(100,200,300)
+Note:If first value null returns 3rd value.
+*if first value not null returns 2nd value.
+*NVL();
+Note:to replace null value.
+NVL(first,second)
+*NVL(null,0)=>returns=>0
+*NVL(100,0)=>returns=>100
+*NVL2():
+*select NVL2(100,200,300) from dual;
+*select nvl2(null,200,300) from dual;
+*select ename,sal,comm,nvl2(comm,500,200) from emp;
+*update emp set comm=nvl2(comm,comm+200,500);
+*Rank();
+Note:used to find ranks based on particular colum or columns.
+syntax:rank() over(order by column_name);
+Q:applying ranks to employees based on highest salary?
+*select ename,sal,rank() over(order by sal desc) rank from emp;
+*asc=>Lower to higher
+*desc=>Higher to Lower
+*dense_rank();
+Note:Sequence in the rank
+eg:sal  dense_rank
+7000             1
+7000             1
+8000             2
+eg:select ename,sal,dense_rank() over(order by sal desc) rank from emp;
+*break on deptno
+eg:select ename,sal,deptno,dense_rank() over(order by sal desc) rank from emp order by deptno;
+*dense_rank() over(partition by deptno order by sal desc)
+*select ename,sal,deptno,dense_rank() over(partition by deptno order by sal desc) rank from emp;
+*select deptno,sal,ename,dense_rank() over(order by sal desc,hiredate asc) rank from emp;
+*Row_number();
+*select empno,ename,sal,row_number() over(order by empno) from emp;
+*select empno,ename,sal,row_number() over(order by sal desc) from emp;
+1.Interval Expressions:=
+Note:
+*Interval expressions is introduced in 9i version .
+*Can be used to add/substract hours & minutes.
+*can be used to add/substract days,months & years.
+*adding 2 days=>sysdate+interval '2' days:
+eg:select to_char(sysdate+interval '2' day) from dual;
+*select sysdate+interval '2' day from dual;
+*select to_char(sysdate+interval '2' month) from dual;
+*select to_char(sysdate+interval '2' year) from dual;
+*select to_char(sysdate+interval '1-6' year to month) from dual;
+*select systimestamp from dual;
+*select systimestamp+interval '2' hour from dual;
+*select systimestamp+interval '30' minute from dual;
+*select systimestamp+interval '1:30' hour to minute from dual;
+*select systimestamp-interval '2' hour from dual;
+*select * from sales where trunc(dateid)=trunc(sysdate);
+*select * from sales where trunc(dateid)=trunc(sysdate+interval '2' month);
+*select * from sales where trunc(dateid)=trunc(sysdate+interval '2' year);
+1.Case Expression:=
+*Introduced in oracle 9i version onwards.
+*used to implement
+if-then-else in 
+sql statement.
+*If then else can be implemented in sql Queries using 2 ways.----------------24-01-2023
+a.Case Expression=Oracle 9i onwards.
+b.Decode() function before 9i version .
+a.Case Expression can be used in two types.
+1.Simple case
+2.Searched case
+*Simple case:
+*Note:Condition is based on equal operators.
+*Searched case:
+*Note:Condition is based on other than equal operator.
+*Syntax for simple case:
+case<column_name>
+when <value> then <return expression>
+when <value> then <return expression>
+...
+else <return expression>
+end;
+
+update emp set sal=
+case(empno)
+when 1001 then (select sal from emp where empno=1004)
+  when 1004 then (select sal from emp where empno=1001) end
+    where empno in(1001,1004);
+
+syntax for searched case:
+Case
+when <condition> then <return expression>
+when <condition> then <return expression>
+...
+else <return expression>
+end;
+q:Displaying job values as follows:
+CLERK=>WORKER
+Manager=>Boss
+President=>Big Boss
+other=>Employee
+eg:select ename,case job
+when 'CLERK' then 'WORKER'
+when 'MANAGER' then 'BOSS'
+when 'PRESIDENT' then 'BIG BOSS'
+else 'employee'
+end job
+from emp;
+*eg:
+select ename,sal,
+case
+when sal between 1000 and 3000 then 'low_salary'
+when sal between 3001 and 5000 then 'avarage_salary'
+else 'high_salary'
+end salary_range
+from emp;
+Q:to increase salaries as follows
+deptno
+10 increase 10%
+20 increase 20%
+30 increase 15%
+other increase 5%
+
+*select ename,sal,deptno,
+case deptno
+when 10 then sal+sal*0.1
+when 20 then sal+sal*0.2
+when 30 then sal+sal*0.15
+else 0.05
+end sal
+from emp;
+*select ename,sal,
+case
+when sal<3000 then 'Low_salary'
+when sal<5000 then 'average_salary'
+else 'high_salary'
+end salary_range
+from emp;
+.......
+1.Decode() Function
+Note:Can be used to implement "if_then_else"
+Syntax:
+Decode(<column_name>,<value>,<return_expression>,
+<value>,<return_expression>,
+<value>,<return_expression>
+[<else return_expression>]);
+*eg:
+select ename,
+decode(job,'CLERK','WORKER','MANAGER','BOSS',
+'PRESIDENT','BIG BOSS',
+'EMPLOYEE') job
+from emp;
+
+*select ename,job,
+decode(job,'CLERK','WORKER','MANAGER','BOSS','PRESIDENT','BIG BOSS','EMPLOYEE')
+JOB FROM EMP;
+
+*select ename,sal,deptno,
+decode(deptno,10,sal+sal*0.1,20,sal+sal*0.2,30,sal+sal*0.15,sal+sal*0.05) salary
+from emp;
+
+*Decode:
+Note:can check equality condition only.
+* Case Expression:
+Note:can check any condition.
+*Clauses in select command.
+*syntax:
+select [distinct] <column_list>/* from <table_name>
+[when <condition>]
+[group by <grouping_column_list>]
+[having <group_condition>]
+[order by <condition_lis> asc/desc];
+
+*Clauses=>is a part of SQL Query.
+English_____SQL
+Sentences_____Queries
+Words______Clauses
+
+*Clauses:.................................30-04-2023
+a.Select=>used to specify the column list.
+b.from=>Used to specify table list.
+c.where=>Specify the condition.
+d.Distinct=>used to avoid duplicates
+e.Group by
+f.Having
+g.Order by
+*Distinct
+eg:Display the degnation offered by company.
+*select distinct job from emp;
+*--comment lines
+*Order by:
+*Clause is used to arrange assending or descending order.
+eg:low to high=>1,2,3
+*high to low =>3,2,1,0
+Q.Display employee records in Alphobetical order.
+*select ename from emp order by ename asc;
+*Note:Default=ASC;
+*Note:all small letter are greater than capital letters
+*select ename,sal,job from emp order by 1;
+*         1    2    3
+*Group by:
+*Group by clauses:
+*is used to group the records according to specific column/columns.
+*Using it,we can apply aggregate/group functions on group of records.
+*Convert detailed data to summazed data .
+*select deptno,sum(sal) from emp group by deptno;
+*select deptno,sum(sal) from emp group by deptno order by deptno;
+*Execution process:=
+a.From
+b.where
+c.group by
+d.having
+e.select
+f.order by
+
+Note:select=Aggregate function or group column allowed.
+*In Group by:
+Note:select clause can accept aggregate function or grouping column orther than these will not allowed in select clause.
+*Q:find sum of salaries job wise.
+*select job,sum(sal) from emp group by job order by job asc;
+*select job,count(*) from emp group by job order by job asc;
+*select deptno,max(sal),min(sal) from emp group by deptno order by deptno;
+*select to_char(hiredate,'YYYY'),count(*) from emp group by to_char(hiredate,'YYYY') order by to_char(hiredate,'YYYY');
+*select to_char(hiredate,'q'),count(*) from emp group by to_char(hiredate,'q') order by to_char(hiredate,'q');
+*select to_char(hiredate,'day'),count(*) from emp group by to_char(hiredate,'day') order by to_char(hiredate,'day');
+1.Having Clause:
+Note:Aggregate functions are in select or having clause
+*Not in where clause
+*Having clause applied on group by rows.
+*Having clause:
+Note:
+*Used to write the condition on groups.
+*We can use aggregate functions in 'Having' Clause.
+*It will be applied on result of 'group by'.
+*We cannot use without group by.
+*select deptno,sum(sal) from emp where deptno in(10,20) group by deptno having sum(sal)>8000;
+*select job,count(*) from emp group by job having count(*)>3;
+*Difference between where & having clauses.
+a.where clause:
+*will be applied on rows.
+*eg:select * from emp where job='MANAGER';
+*we cannot write aggregate functions in where clause.
+*It can use without group by
+*it will execute before group by
+b.Having clause:
+*will be applied on group.
+eg:select deptno,count(*) from emp group by deptno having count(*)>3;
+*we can use aggregate function & other condition but in group only.
+*It cannot used with group by.
+*it execute after group by.
+19_09_2022;
+*select job,count(*) from emp group by job
+/
+*select job,sum(sal) from emp group by job
+/
+*select job,sum(sal) from emp group by job having sum(sal)>10000
+/
+*select deptno,count(*) from emp group by deptno having count(*)>3
+/
+*select deptno,sum(sal) from emp group by deptno having sum(sal)=(select max(sum(sal)) from emp group by deptno)
+/
+*select deptno,count(*) from emp group by deptno having count(*)=(select max(count(*)) from emp group by deptno)
+/
+*select job,sum(sal) from emp group by job having sum(sal)=(select max(sum(sal)) from emp group by job)
+/
+*select job,count(*) from emp group by job having count(*)=(select max(count(*)) from emp group by job)
+/
+*select deptno,job,sum(sal) from emp group by deptno,job order by deptno,job
+/
+*......
+*Note:We should careful group ordering .
+*Group by job,deptno not equal to deptno,job.
+*Break on deptno skip 1
+*When we calculate subtotal & grand total:
+*a.Rollup();
+*b.Cube();
+*Rollup():
+Note:Used to calculate sub total & grand total according to first column.
+*Syntax:
+Group by Rollup(col_1,col_2..);
+eg:select deptno,job,count(*) from emp group by rollup(deptno,job)
+/
+*select deptno,job,count(*) from emp group by cube(deptno,job)
+/
+*Cube():
+Note:Cube calculate both group columns but rollup only one first column.
+*select to_char(hiredate,'yyyy'),to_char(hiredate,'q'),count(*) from emp group by cube(to_char(hiredate,'yyyy'),to_char(hiredate,'q'))
+/
+*break on year
+*select to_char(hiredate,'yyyy') year,to_char(hiredate,'q') quater,count(*) from emp group by cube(to_char(hiredate,'yyyy'),to_char(hiredate,'q')) order by year,quater
+/
+*Note:We cannot write Alis names in Group by because group use before select but order by use after select.
+*Note:If we want first column only use Rollup
+*Note:If we want both columns use cube.
+*22_09_2022;
+*select sum(sal),count(*),case
+when sal between 1000 and 3000 then 'low_salary'
+when sal between 3001 and 5000 then 'medium_salary'
+else 'above_salary'
+end salary_range
+from emp
+group by case
+when sal between 1000 and 3000 then 'low_salary'
+when sal between 3001 and 5000 then 'medium_salary'
+else 'above_salary'
+end 
+order by 3
+/
+*select state,gender,count(*) from person group by cube(state,gender) order by state
+/
+1.JOINS:--------------------------------------------------------------------------------------19-02-2023
+*select a.sid,a.sname,b.m1 from student33 a,marks b where a.sid=b.sid
+/
+*Note:To retrieve the data from multifly tables we use join concept.
+*Join is an operation like sorting,filtering.
+*Used to retrieve the records from multiple tables.
+*Combine one table records with another table.
+24_09_2022
+*Type of joins:
+a.Equi join/Inner join
+b.Outer Join
+c.Non_Equi Join
+d.Self_join
+e.Natural Join
+f.Cross Join/Cartesian Join
+*Equi Join/Inner Join:
+*Used to retrieve the records from multiple tables based on equality condition.
+*One common field is required in the tables.Data should be matched but column can be different.
+**Syntax  Equi Join/Inner Join
+select <column_list> from <table_list> where <join_condition>;
+*Join Condition:
+*Oracle engine performs join operation according to join condition.
+*Join condition decides which record of one table has join with another table record.
+*Join condition is equality condition that why we are calling this as "Equi Join".
+*eg:select e.ename,e.sal,d.dname,d.loc from emp e,dept d where e.deptno=d.deptno
+/
+*Giving Alias names to tables.
+*Alias name query executed faster then with out alias names.
+*If alias name not available column should check in both tables.
+If alias name availlabe direct go to table pick the records permance improved.
+*Alias Advantages:
+*Note:
+*It makes table name short.
+*It improved the performance.
+*It avoids ambiguity problem.
+*ambiguity means confusion.
+-------
+*Giving column alias to column to replace column name in the output.
+*Giving table alias to make table name short.
+Note:
+*Join Query can be written in 2 ways.
+a.Native style/Oracle style.
+b.Ansi style.
+ANIS STYLE:
+*Introduced in Oracle 9i version onwards.
+*To get portibility feature 'ANIS STYLE' will be used.
+*ANSI=American National standard Institute.
+24_09_2022:
+*ANSI Style:
+Note:Table names separated using key word.
+*On or Using clauses are used to write join condition.
+
+*Oracle Style:
+Note:Table name separated by comma(,).
+*Where clause is used to write join condtion.
+Native style/Oraclr style:
+Eg:select e.ename,d.dname,d.loc from emp e,dept d where e.deptno=d.deptno
+/
+*ANSI STYLE:
+Eg:select e.ename,d.dname,d.loc from emp e inner join dept d on e.deptno=d.deptno
+/
+*select e.ename,d.dname,d.loc from emp e inner join dept d using(deptno)
+/
+*Note:Using implicity transfer to on.
+*Both table column name should be same by using "using claue"
+But in "on clause" column name should be different but data type or data should be same.
+Note:Better to use "on clause" only.
+*select o.ordid,o.ord_date,o.del_date,c.cname,c.city from order1 o,cust c where o.custid=c.cid
+/
+*select o.ordid,o.ord_date,o.del_date,c.cname,c.city from order1 o inner join cust c on o.custid=c.cid
+/
+*select e.ename,d.dname,d.loc from emp e,dept d where e.deptno=d.deptno and d.loc='VIZAG'
+/
+*select s.sid,s.sname,m.m1 from student s,marks m where s.sid=m.sid
+/
+*select s.sid,s.sname,m.m1 from student s inner join marks m on s.sid=m.sid
+/
+*select e.ename,d.dname,d.loc from emp e inner join dept d on e.deptno=d.deptno and d.loc='VIZAG'
+/
+*Note:Retrive data from more than two tables:
+*From 2 Tables=1 join condition
+*from 3 Tables=2 join conditions
+*from 4 Tables=3 Join conditions
+.
+.
+.
+From n Tables=n-1 join conditions
+eg:select e.ename,d.dname,l.loc,c.cname from emp e,dept d,location l,country c where e.deptno=d.deptno and d.lid=l.lid and l.lid=c.cid
+/
+b.Non Equi joint:
+Note:Joint operation is performed based on other than equality condition.
+*select e.ename,e.sal,s.grade from emp e,salgrade s where e.sal between s.losal and s.hisal
+/
+*select e.ename,e.sal,s.grade from emp e join salgrade s on e.sal between s.losal and s.hisal
+/
+*select e.ename,d.dname,d.deptno from emp e,dept d where e.deptno<>d.deptno and e.ename='SMITH'
+/
+*select s.sname,c.cname from student s,course c where s.sid<>c.cid
+/
+c.Outer join:
+Note:Equi join returns matching records only.
+*Equi join cannot returns non matching records.
+*Outer Join:
+Note:Used to display matching and un matching records.
+3 types of outer joins:
+a.Left outer join
+b.Right outer join
+c.Full outer join
+*ANSI:
+*From emp e join dept d
+Based on table name
+Q.Display employees are working in which dept and also displays the to whom deptno not assain.
+*(+)=>outer join operator
+*Left outer join=>(+) at Right side
+*Right outer join=>(+) at Left side
+eg:Left outer join:
+select e.ename,d.dname from emp e,dept d where e.deptno=d.deptno(+)
+/
+*eg:Right outer join:
+select e.ename,d.dname from emp e,dept d where e.deptno(+)=d.deptno
+/
+*Note:
+*Left outer join=all rows from left +matching rows from right.
+*Right outer join=all rows from right + matching rows from left.
+*Full Outer Join:
+*Note:It returns from both side tables.
+eg:select e.ename,d.dname from emp e,dept d where e.deptno=d.deptno(+)
+union
+select e.ename,d.dname from emp e,dept d where e.deptno(+)=d.deptno
+/
+*Left outer
+union
+Right outer
+is equal to full outer join.
+Display unmatching records in left side?
+eg:select e.ename,d.dname from emp e,dept d where e.deptno=d.deptno(+) and d.dname is null
+/
+Display unmatching records in Right side?
+*select e.ename,d.dname from emp e,dept d where e.deptno(+)=d.deptno and e.ename is null
+/
+*union
+a={1,2,3}
+b={1,2,4,5}
+aub {1,2,3,4,5}
+*Unmatching records from left and right?
+eg:
+select e.ename,d.dname from emp e,dept d where e.deptno=d.deptno(+) and d.dname is null
+union
+select e.ename,d.dname from emp e,dept d where e.deptno(+)=d.deptno and e.ename is null
+/
+Note:From Google
+SQL Join Venn diagrams
+*ANSI:
+*select e.ename,d.dname from emp e left outer join dept d on e.deptno=d.deptno
+/
+*select e.ename,d.dname from emp e right outer join dept d on e.deptno=d.deptno
+/
+*select e.ename,d.dname from emp e full outer join dept d on e.deptno=d.deptno
+/
+*select e.ename,d.dname from emp e right outer join dept d on e.deptno=d.deptno where e.ename is null
+/
+*select e.ename,d.dname from emp e left outer join dept d on e.deptno=d.deptno where d.dname is null
+/
+*select e.ename,d.dname from emp e full outer join dept d on e.deptno=d.deptno where e.ename is null or d.dname is null
+/
+*d.Self Join:
+Note:If a Table is joined to itself is called 'self join';
+*Can also called as "Recursine join"
+eg:select e1.ename,e2.ename from emp e1,emp e2 where e1.mgr=e2.empno
+/
+*select e1.ename employee,e2.ename manager from emp e1,emp e2 where e1.mgr=e2.empno and e1.ename='BLAKE'
+/
+*Natural Join:
+*An Equi join without duplicate columns.
+eg:select * from emp e,dept d where e.deptno=d.deptno--with duplicates
+/
+
+*eg:select * from emp natural join dept--columns names without duplicates
+/
+*Cross join/Cartesian join:
+Note:
+A={1,2,3}
+B={4,5,6}
+A X B=(1,4)(1,5)(1,6)(2,4)(2,5)(2,6)(3,4)(3,5)(3,6)
+Note:Each record in a table joined with every record in another table.
+*we have no need write any join condition.
+eg:select g1.cname,g2.cname from group1 g1,group2 g2
+/
+*Set Operators:----------------------------------------------------16-01-2023
+a.Union
+b.Union All
+c.Intersect
+d.Minus
+A={1,2,3,4,5}
+B={1,2,3,6,7}
+AUB={1,2,3,4,5,6,7}
+joints Duplicates
+Note :It gives all elemets of A & B without duplicate.
+A UA B={1,2,3,4,5,1,2,3,6,7}
+A I B={1,2,3}
+A M B={4,5}
+B M A={6,7}
+*Note :Set operators are used to combine the result of multiple select Queries.
+Syntax:
+select statement
+set operator
+select statement;
+Eg:
+select * from cust1
+union
+select * from cust2
+/
+*select * from cust1
+union all
+select * from cust2
+/
+*select * from cust1
+intersect
+select * from cust2
+/
+*select * from cust1
+minus
+select * from cust2
+/
+*select * from cust2
+minus
+select * from cust1
+/
+*Note:Union:
+*Used to get all records from multiple tables without duplicate records.
+*It gives records in order.
+eg:select * from cust1
+union
+select * from cust2
+/
+*Union all
+Note:It gives duplicates
+*It will not give in order.
+*It used get all records from multiple tables with duplicates.
+*Work faster than union.
+eg:
+select * from cust1
+union all
+select * from cust2
+/
+*Intersect:
+Note:Is used to get common records from multiple Tables .
+eg:
+select * from cust1
+intersect
+select * from cust2
+/
+*Minus:
+Noe:Is used to get all records from first table except common records from multiple tables.
+eg:
+select * from cust1
+minus
+select * from cust2
+/
+*select * from cust2
+minus
+select * from cust1
+/
+...............
+A U B=B U B
+A UA B=B UA A
+A I B=B I A
+A M B<>B M A
+Note:No. of columns of both tables should match.
+Note:Data type of corresponding columns should match.
+*eg:
+select job from emp where deptno=20
+union
+select job from emp where deptno=30
+/
+*select job from emp where deptno=20
+union all
+select job from emp where deptno=30
+/
+*select job from emp where deptno=10
+intersect
+select job from emp where deptno=20
+/
+*select job from emp where deptno=10
+minus
+select job from emp where deptno=20
+/
+*select job from emp where deptno=30
+minus
+select job from emp where deptno=10
+/
+...........
+25_09_2022:
+
+1.SUB QUERIES:-------------------------------------------------------------16-01-2023-----------------22-02-2023
+Note:Writing query in another query is called "sub query/Nested query"
+Syntax:
+select <column_list>
+from <Table_name>
+where <column_name>
+op (select statement);
+*Inside query is called "Inner/Child/Sub Query".
+*Outer Query is called "Outer/parent/main Query".
+*First inner query gets executed then outer Query gets executed.
+*The result of inner query is input for outer Query.
+*Inner query written in parenthesis [(select query)].
+*Types of sub Queries:
+a.Single row sub query.
+b.Multi row sub query.
+c.Co_related sub query.
+d.Inline view.
+e.Scalar Sub Query.
+*Single row sub Query:
+Note:If inner query returns only one value then it is called "single row sub query".
+eg:SELECT * from emp where sal>(select sal from emp where ename='BLAKE')
+/
+*select ename,hiredate from emp where hiredate>(select hiredate from emp where ename='KING')
+/
+*select greatest(sysdate,sysdate-1) from dual
+/
+*select ename,hiredate from emp where hiredate<(select hiredate from emp where ename='KING')
+/
+*select ename,hiredate from emp where hiredate>(select hiredate from emp where ename='KING')
+/
+*select greatest(sysdate,sysdate+1) from dual
+/
+*select ename,sal from emp where sal=(select min(sal) from emp)
+/
+*select ename,hiredate from emp where hiredate=(select max(hiredate) from emp)
+/
+*select ename,hiredate from emp where hiredate=(select min(hiredate) from emp)
+/
+*Note:We can write sub queries in multiple levels.
+*select
+......
+select
+........
+select
+......
+select
+max 255 levels.
+*We can 254 sub queries.
+*eg:select ename,sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp))
+/
+*select ename,sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp where sal<(select max(sal) from emp )))
+/
+*update emp set sal=(select max(sal) from emp where deptno=30) where empno=7499
+/
+*delete from emp where hiredate=(select max(hiredate) from emp)
+/
+*update emp set sal=
+case empno
+when 7499 then (select sal from emp where empno=7369)
+when 7369 then (select sal from emp where empno=7499) end
+where empno in(7369,7499)
+/
+*select deptno,sum(sal) from emp having sum(sal)=(select max(sum(sal)) from emp group by deptno) group by deptno
+/
+*b.Multi Row sub Queries:
+Note:If inner query returns multi values then it is called multi row sub queries.
+*Operators like in,any,all.
+*In single row sub query we use =,>,<.
+*In multi row sub queries In,Not in,any,all.
+*eg:select ename,job from emp where job in(select job from emp where ename in('SMITH','BLAKE'))
+/
+*Note :With this we can understand that multi row sub query we cannot use equal operator.
+*select ename,sal from emp where sal in(select max(sal) from emp group by deptno)
+/
+*select ename,deptno,hiredate from emp where hiredate in(select min(hiredate) from emp group by deptno) order by deptno
+/
+*select ename,sal from emp where sal in(select sal from emp where ename in('SCOTT','WARD'))
+/
+*Note:"IN" operator can check equality only.
+Note:"any" or "All" are used for non equality conditions in sub queries.
+*select ename,sal from emp where sal>all(select sal from emp where ename in('BLAKE','WARD') )
+/
+*select ename,sal from emp where sal >any(select sal from emp where ename in('BLAKE','WARD'))
+/
+*Note:Inner query written in multi rows in multi row sub queries.
+*select ename,deptno from emp where deptno in(select deptno from dept where dname in('SALES','RESEARCH'))
+/
+*Note:select data from one and write condition from another table.
+*select e.ename,e.deptno from emp e,dept d where e.deptno=d.deptno and d.dname in('SALES','RESEARCH')
+/
+*2 ways
+a.joins
+b.sub query.
+*select e.ename,e.sal,d.deptno from emp e inner join dept d on e.deptno=d.deptno and d.dname in('SALES','RESEARCH')
+/
+*co_related sub query:
+*Note:First execute outer query then execute inner query inner query gets executed multiple times.
+*Note: In single_row/Multi_row sub query:
+Ist inner query execute ...1 time execute
+then outer query execute.
+*No. of times of inner query execution =no. of records of table.
+*Note:
+Execution process of co_related sub query:
+*First select 1st row.
+*Passes value to inner query.
+*Inner query gets executed.
+*Inner query returns a value to outer query.
+*Outer query condition will be executed.
+Note:
+When we want to pass outer query to inner query then use co_related sub query.
+*Eg:Display the employee records whose salary is greater than their department's average salary.
+select ename,sal,deptno from emp e1 where sal>all(select avg(sal) from emp  where deptno=e1.deptno group by deptno )
+/
+*select e.ename,e.sal,e.deptno from emp e where sal>(select avg(sal) from emp e1 where e1.deptno=e.deptno)
+/
+*26_09_2022:
+*select e.ename,e.sal,e.deptno from emp e where e.sal>(select avg(sal) from emp where deptno=e.deptno)
+/
+*select e.ename,e.sal from emp e where 3>(select count(sal) from emp where sal>e.sal)
+/
+*select e.ename,e.sal from emp e where 3>(select count(distinct sal) from emp where sal>e.sal)
+/
+*select e.ename,e.sal from emp e where 2=(select count(distinct sal) from emp where sal>e.sal)
+/
+*select e.ename,e.sal from emp e where 3=(select count(distinct sal) from emp where sal>e.sal)
+/
+*Note top 5 salaries:
+*select e.ename,e.sal from emp e where 5-1>(select count(distinct sal) from emp where sal>e.sal)
+/
+*Exists Operator:
+Is used to check whether rows are existed or not.
+returns true =>subquery returns at least one row.
+returns false=>sub query returns 0 rows.
+*select d.dname,d.deptno from dept d where exists(select * from emp where deptno=d.deptno)
+/
+*Inline View Sub Query:
+Note:If we write sub query in "from" clause then it is called "In line view".
+*syntax:
+select <column_list>
+from (<select ...>);
+*Execution process steps:
+1.from
+2.where
+3.group by
+4.having
+5.select
+6.order by
+*If we want to change the execution order of the clauses use "In line view".
+*select * from (select ename,sal,sal*12 an_sal from emp)e where an_sal>30000
+/
+*select * from (select ename,sal,dense_rank() over (order by sal desc) rnk from emp) e where rnk=1
+/
+*select * from (select ename,sal,dense_rank() over (order by sal desc) rnk from emp) e where rnk<=3
+/
+*Rownum:
+*Note:
+*Is a pseudo column.
+*Looks like a column in the table.
+*It is used to apply row numbers.
+*It applies row numbers on select rows only.
+*can be retrive the data based on row numbers.
+Eg:select rownum,ename,sal from emp
+/
+*select rownum,ename,sal from emp where sal>2000
+/
+*select rownum,ename,sal from emp where sal>=3000--
+/
+*Note:we can use rownum in which clause.
+*We can use < and <= operators.
+*we cannot use > and >= operators.
+Eg:
+*select rownum,ename,sal from emp where rownum<=5
+/
+*select rownum,ename,sal from emp where rownum>=5;
+
+*Execution process:
+*Ist rownum row apply 1>5 ..no
+.....................1>5..no
+
+Note:By using inline view we can use rownum>>==we can use.
+*select * from (select rownum rn,ename,sal from emp) e where e.rn>=5
+/
+*select * from (select rownum rn,ename,sal from emp) e where e.rn=8
+/
+*select * from (select rownum rn,ename,sal from emp) e where e.rn between 6 and 8
+/
+*select * from (select rownum rn,ename,sal from emp) e where mod(e.rn,2)=0
+/
+*select * from (select rownum rn,ename,sal from emp) e where mod(rn,2)=1
+/
+*Scalar sub query:
+*If sub query is written in "select" clause then that is "scalar sub query".
+*Sub query acts like a column.
+*syntax:
+*select ...(select ...) from <table name>;
+*select (select count(*) from emp) emp,(select count(*) from dept) dept from dual
+/
+*select deptno,sum(sal),(select sum(sal) from emp) total_sal from emp group by deptno order by deptno
+/
+*select deptno,sum(sal),(select sum(sal) from emp) total_salary,(sum(sal)/(select sum(sal) from emp))*100 per from emp group by deptno order by deptno
+/
+*Note:Tables data base completed....
+
+>>>>>>>>>>>>>>>>>>>>>>-----------------25-01-2023----------31-01-2023
+*Data Base Objects:............................................................12-02-2023
+cla.Tables
+b.Views
+c.Synonyms
+d.sequences
+e.Materialize view
+
+*View:.......................................................................................28-04-2023
+*Is a data base Object
+*View is a virtual table because view does not contain physical data.
+*Does not occupy the memory.
+*View is created on tables.
+*A table on which view is created is called base table.
+*View contain select query.
+*It does not contain result of query.
+*Retrieves recent(committed) data from the base tables.
+
+*Advantages:
+*Provides security
+*Reduces Complexity & simplifies the queries.
+
+*DB Security:
+*Database level=>create the users give password.
+*Table levels=>Grant privileges.
+*grant select,insert on emp to c##oracle7am
+/
+*Data Levels=>Create the views.
+*Column level security:
+
+Syntax:
+Create view <view_name>
+as
+<select statement>;
+Eg:
+*create view v2 as
+select empno,ename,job,deptno from emp
+/
+*Row level security:
+Eg:
+*create view v3 as select * from emp where deptno=10
+/
+*Both row level & column level we can apply:
+*create view v4 as select empno,ename,sal,deptno from emp where deptno=30
+/
+*Reduces complexity.
+*Data base 10 tables.
+*Retrieve the data 10 tables 
+9 join conditions.
+*create view v5 as
+....
+join queries.
+*select * from v4;
+*Note:Reducing the complexity & simplify the complex queries.
+*Types of views:
+Two types:
+a.Simple view
+b.Complex view...........................13-02-2023
+
+Note:Simple view:
+*If the view is created based one table then it is called "simple view".
+*We can perform DML operations(insert,delete,update) on this view.
+*Can be also called as updateable view.
+*Column Level:
+*create view v6 as select empno,ename,job,deptno from emp
+/
+*Note:All information of views in user_views.
+*desc user_views;
+*select view_name from user_views
+/
+*09_10_2022:
+*select view_name,text from user_views
+/
+*Note:Text column contain select.
+*create view v100 as select empno,ename,job,deptno from emp
+/
+*grant select,insert,update,delete on v1 to c##oracle7am
+/
+*select * from c##oracle6am.v1;
+in user:c##oracle7am.
+*insert into c##oracle6am.v1 values(1002,'SHANMUKH','MANAGER',10);
+*commit;
+*update c##oracle6am.v1 set job='PRESIDENT' where empno=1002
+/
+*commit;
+*select * from v1 where empno=1002
+/
+*delete from c##oracle6am.v1 where empno=1002
+/
+*Note:Row Level:
+*create view v101 as select * from emp where deptno=30
+/
+*insert into c##oracle6am.v101(empno,ename,job,deptno) values(1003,'RAJU','MANAGER',20)
+/
+Note:Records inserted but it not display
+*create view v102 as select * from emp where deptno=30 with check option
+/
+*Note:if we want to make any changes to existing view.
+*create or replace view v102 as select * from emp where deptno=30 with check option
+/
+*grant select,insert,update,delete on v102 to c##oracle7am
+/
+*insert into c##oracle6am.v102(empno,ename,job,deptno) values(1003,'RAMU','CLERK',20)
+/
+Note:error view with check options.
+
+*Note:Complex View:
+*If a view is created based on multiple tables then it is called complex view.
+*It can also called as Read-only view.
+*We cannot update the records.
+*We cannot perform DML operations.
+*We can use 
+a.Joins
+b.Aggregate functions
+c.sub queries
+d.set operators
+e.Group by
+f.Having 
+expression.
+
+Eg:10 Tables
+Retrieve the data from 10 tables 9 join conditions.
+*Note:SQL developer should create view given to java developer.
+*create view cv100 as select e.deptno,d.dname,d.loc from emp e,dept d where e.deptno=d.deptno
+/
+*insert into cv100 values(30,'aaa','vizag')
+/
+Note:error
+
+*update cv100 set loc='GOA' where deptno=10
+/
+*Note:Error
+*delete from cv100 where deptno=30;
+*Note:We know that we cannot perform DML operation in complex view.
+Note:Difference between simple view & complex view:
+*Simple view:
+*Create based on 1 table.
+*we can perform DML operations like Insert,update,delete.
+*Run simple query.
+*updatable view.
+*Complex view:
+*Create based on multiple tables.
+*we cannot perform DML operations like Insert,update,delete.
+*Run complex queries like joins,Aggregate functions,sub queries.
+*Read-only view.
+
+*select view_name from user_views
+/
+*desc user_tables;
+*create view cv1 as select * from cust1
+union
+select * from cust2
+/
+Q:Can we create a view from another view also?
+*Yes
+Eg:create view v200 as select empno,deptno from v100
+/
+*select d.dname,sum(e.sal) from emp e,dept d  where e.deptno=d.deptno group by d.dname
+/
+*After creating view ,if we add records to the table does it reflect to view?
+*Yes,Because view run select query.It gives recent data.
+*insert into cv111(empno,ename) values(1111,'cccc')
+/
+*After creating view ,if we add column to the base table does it reflect to view?
+*No,we have to recreate the view.
+*Eg:alter table emp add(remarks varchar2(30))
+/
+*Note:If base table modified ,it will reflected on view.
+*If base table structure is modified,it will not be reflected on view.If we want to reflect on view ,we have recreate the view.
+
+Note:Implicityly it takes column names.
+*select view_name,text from user_views
+/
+*create or replace view cv111 as select * from emp
+/
+*Can we create a view without table?
+*No or we can say yes also Actually Answer NO.
+But their one concept is their Force view concept but late we can create the Table.
+*Force View:
+*A view will be created without existing tables forcibly.
+*View will be created with some error.
+*This view will not work unstill we create the table.
+Eg:create force view fv1 as select * from abc
+/
+*create table abc(f1 number(4),f2 varchar2(20));
+*insert into abc values(10,'aaa');
+*select * from fv1;
+*User_views:
+*select view_name,text from user_views
+/
+*Note:Completly not show only shows half characters because default 80 characters only.
+*set long 200
+*desc user_view;
+*select view_name,text from user_views;
+Note:Now it shown full query.
+22_10_2022
+*Synonyms:-----------------------------------------------------------------26-02-2023
+*Is a database object.
+*Synonyms is used to give another name or alternative name to table or view.
+*But in real time table names
+Eg:Employee_details=>e
+Department_details=>d
+
+*Advantages:
+a.It makes lengthy name short.
+b.It avoid written schema(user) names.
+
+Example:
+*Show user
+*C##oracle6am
+*grant all on emp to c##oracle7am
+/
+*select * from c##oracle6am.emp;
+.................Lengthy names
+
+*Syntax:
+*Create synonym <synonym_name> for <Table_name>;
+Note:
+*After creating synonym using this name we can perform operations.
+
+*create synonym e for emp
+/
+*insert into e(empno,ename) values(2222,'zzzz')
+/
+*delete from e where empno=2222
+/
+*update e set deptno=30 where deptno is null
+/
+*create synonym e10 for c##oracle6am.e;
+*Note:
+*By using synonym we can perform DML operations.
+*There are 2 types in synonyms:
+a.Private synonyms=>Scope is limited to the users only.
+b.Public synonym=>Scope is limited to all users
+
+*Private Synonyms:
+Example:
+Note:
+Grant all on emp to A,B,C,D;
+A:
+select * from c##oracle6am.emp;
+B:
+
+select * from c##oracle6am.emp;
+C:
+
+select * from c##oracle6am.emp;
+D:
+
+select * from c##oracle6am.emp;
+
+Note:If 20 users their 20 users should create synonyms.
+*Public synonym:
+*DBA creates public synonym and grants permission to remaining users.
+*Log in as DBA.
+*Create public synonym e123 for c##oracle6am.emp;
+*Note:
+*Many user can use this name .This is public synonyms.
+
+*Desc user_synonyms;
+*select synonym_name from user_synonyms
+/
+*select * from user_synonyms
+/
+*select synonym_name,table_name from user_synonyms
+/
+*desc user_users;
+
+*Q:can we add a column to the view?
+A:No,We cannot user "ALTER" command on view.
+*View can recreated by using "create or replace".
+*create view v212 as select * from emp
+/
+*create force view fv215 as select * from tmfl_data
+/
+*Note :Adding a column to Total_sal will not be reflected on view.
+*alter view v55 add(total_salary number(8,2))--ERROR
+/
+ERROR
+
+*truncate view v15--error
+/
+
+*If table is already exist with same name:
+*flashback table cust111 to before drop
+/
+*flashback table cust111 to before drop rename to cust111_old
+/
+*If we delete base table,does oracle delete view?
+A:No,it will not delete.
+*eg:drop table emp88
+*select view_name from user_views
+/
+*flashback table emp88 to before drop;
+*drop view v88
+/
+
+*Materialized View:----------------------27-02-2023
+*Database Object.
+*Materialized view is not a virtual table.
+*It contains data physically.
+*It occupies the memory.
+*It is used to maintain summeriazed data physically.
+*Example:
+*select state,count(*) from person group by state
+/
+*Note:2nd time onwards directly it will give result from materialized view.
+*It will not take more time.
+*create materialized view mv200 as select state,count(*) from person group by state
+/
+
+*Note:Advantages:
+*It improves performance of complex query.
+*We can maintain local copy of remote data base object.
+*Data maintain physically =>Local copy
+*Person...server..remote data base object.
+
+*Syntax:
+create materialized view <materialized view_name> as <select statement>;
+*create materialized view mv101 as select deptno,sum(sal) from emp group by deptno
+/
+*Note:
+*Updating the changes of base tables on materialized view is called "Refreshing" materialiez view.
+*3 ways to refresh materialized view.
+a.on demand
+b.on commit
+c.on regular interval of time.
+*create materialized view mv201 as select deptno,sum(sal) from emp group by deptno
+/
+* insert into emp(empno,ename,sal,deptno) values(2111,'ccc',5000,30);
+*select deptno,sum(sal) from emp group by deptno;
+*select * from mv201;
+
+*a.ON Demand :syntax:
+*Execute dbms_mview.refresh(<mview-name>);
+*execute dbms_mview.refresh('mv201');
+*select * from mv201
+/
+* 24_10_2022
+*create materialized view mv300 as select deptno,sum(sal) from emp group by deptno;
+
+*create view v300 as select deptno,sum(sal) salary from emp group by deptno
+/
+
+*Note:Difference between view & Materialiez view:
+*View:
+**create view v300 as select deptno,sum(sal) salary from emp group by deptno
+/
+*If we make any changes on data that will be reflected on view.
+*Materialized view:
+*create materialized view mv300 as select deptno,sum(sal) from emp group by deptno;
+*If we make any changes on base table it will not be reflected on materialized view.
+
+eg:update emp set sal=sal+sal*0.2;
+
+*Refresh on demand:
+*Note:Refresh materialized view explicityly by calling the procedure "refresh()" which is in "dbms_mview" package.
+*Refresh materialized view can done in 3 ways.
+a.Refresh on demand
+b.Refresh on commit
+c.refresh on time interval
+*Refresh on demand
+Refresh materialized view Explicityly by call the procedure "Refresh()" which is "Dbms_mview" package.
+*create materialized view mv301 refresh on demand as select deptno,sum(sal) from emp group by deptno
+/
+*Execute dbms_mview.refresh('mv301');
+*select * from mv301;
+*Note:updated recent data.
+*Refresh on commit.
+*When data is committed ,automatically materialized view will be refreshed.
+*create materialized view mv302 refresh on commit as select job,sum(sal) from emp group by job;
+*select * from mv302;
+*commit;
+*select * from mv302;
+*Note:After using commit getting recent data.
+*Note:Refresh on time interval:
+*for every week
+*for every month
+*for every year
+--summerized data.
+*create materialized view mv303 refresh force start with sysdate next sysdate+7 as select deptno,sum(sal) from emp group by deptno
+/
+*Note:After 7days it automatically refreshed.
+*create materialized view mv304 refresh force start with sysdate next sysdate+interval '1' hour as select deptno,sum(sal) from emp group by deptno
+/
+*create materialized view mv305 refresh force start with sysdate next sysdate+interval '2' minute as select deptno,sum(sal) from emp group by deptno
+/
+*update emp set sal=sal+1000;
+*create materialized view mv306 refresh force start with sysdate next sysdate+interval '01' minute as select deptno,sum(sal) from emp group by deptno
+/
+*Enable Query rewrite:
+*Note:When we write simple query then also data will be retrived from materialized view only when "Query rewrite" is enable.
+*Default one is disable Query rewrite.
+*create materialized view mv307 refresh on commit enable query rewrite as select deptno,sum(sal) from emp group by deptno
+/
+*set autotrace on explain
+*select deptno,sum(sal) from emp group by deptno;
+*update emp set sal=sal+1000;
+*commit;
+*select * from mv307;
+* 25_10_2022
+Note:After using commit getting recent data.
+*Note:Execution Plan:=
+*Set autotrace on explain
+*create materialized view mv99 refresh on commit enable query rewrite as select deptno,sum(sal) from emp group by deptno
+/
+*select deptno,sum(sal) from emp group by deptno
+/
+*Refresh types:
+a.Complete
+b.Fast
+c.Force
+*complete:
+Note :truncate complete data from materialized view & run the query again & populate the data.
+*Fast:
+Note:The changes made from last refresh to till now will be applicable to materialized view.
+*For this materialized view log file required.
+*If materialized view log file not their .Fast will be failed.
+*10_11_2022
+*alter table emp add constraint emp_pk88 primary key(empno)
+/
+*create materialized view log on emp
+/
+*Note:For creating materialized required need to apply primary key constraint on table.
+*Force:
+*Note:Decision will taken by oracle.
+*It gives first priority for fast refresh.
+*If the materialized log file not available then it will perform complete refresh.
+
+*Complete:
+Note:Truncate complete information again run query & populate the data.
+
+*Fast:
+Note:The changes made from last refresh to still now will be applied to mview.Materialized view log file is required.
+If this log file is not avaiable it fails.
+
+Force:
+*note:Depends on Oracle.First priority will be given to fast refresh.If materialized view file not available ,then it performs complete refresh.
+
+*Note:All materialized view information stored in "user_mviews"
+*select mview_name from user_mviews
+/
+
+
+*Indexes:-------------------17-01-2023
+Notes:
+*Index is a data base Object.
+*Index is create on columns for faster data retrieval.
+*Text Book    Example:
+Chapter Name     page number
+SQL command       5
+DDL               10
+DML               20
+SUB QUERIES       60.....................26-01-2023
+
+*If Index is not their total book should refer.
+*If index is their directly refer to page no.
+*When we submit the query oracle uses 2 ways to retrieve the records.
+1.Table level scan=>scan entire table.
+2.Index level scan=>as on average scan half of the Table.
+
+*Index level scan is faster the Table level scan.
+*Adavantages:
+*It improve the perfomance of data retrieval.
+*Syntax to create on Index.
+*Create index <Index_name> on <Table_name> (<column_name>);
+Note:based on frequent operation where condition we decide on which column Index should be created.
+*Ex:Frequently we retrieving data based on salaries.
+*create index I11 on emp(sal);
+*select * from emp where sal<4000
+/
+*When we create an Index Implicityly B_Tree will be created.
+*                    3000  
+<=3000                           >3000
+2000*                                 4000
+                       
+*=Row id
+2000 =data
+
+*select * from emp where sal<3000
+/
+*This Table level scan.
+
+*create index I12 on emp(deptno)
+/
+*select * from emp where deptno=20
+/
+*This is Index level scan............................30-04-2023
+*Note:Try to avoid using "not" in data retrieval.
+*select * from emp where sal between 2000 and 5000
+/
+*select * from emp where sal not between 2000 and 5000
+/
+*Index:
+*Index maintain key value,rowid.
+*Rowid=Physical address of a row[Row address].
+*RowId :
+Is a pseudo column which is used to know the Rowid's.
+*To know the address of rows.
+*select rowid,ename,sal from emp
+/
+*To know the address of rows.
+*Can be used for 2 purposes.
+a.For fast data retrieval.
+b.can be used to delete duplicate records.
+*delete from dept where rowid like '%AAF'
+/
+*select a.rowid,a.* from dept;
+*Note:For faster data retrieval we can use rowid.
+*Note:By using rowid we can delete one duplicate data.
+
+*Two types of Indexes:
+a)BTree Index:
+=>Simple Index
+=>composite Index
+=>Unique Index
+=>Function based Index
+b)Bitmap Index
+
+*Simple Index:
+Note:If the index is created one column is called simple index.
+eg:create index I13 on dept(dname)
+/
+*Composite Index:
+Note:If the index is created based on multiple columns is called "composite Index".
+*create index I14 on emp(job,deptno)
+/
+*select * from emp where job='CLERK' and deptno=10
+/
+*Note:Based on first column B_tree will be created.
+*select * from emp where job='MANAGER'
+/
+*Note:This Index range scan.
+*select * from emp where deptno=20
+/
+*This index skip scan.
+*Note:Index skip scan is introduced in 9i version onwards.
+*Unique Index:
+Note:Can be applied on the columns which have unique values.
+*create unique index IU5 on dept(deptno)
+/
+*Uniqueness can be implemented using 
+a.Primary key
+b.Unique
+c.Unique Index
+*select * from dept where deptno=10
+/
+*insert into dept values(50,'C_LAN','MUMBAI')
+/
+---Error Unique constraint.
+*Note:When we create table with primary key,Index will be created automatically on primary key column.
+*select index_name from user_indexes;
+*Note:
+When we create table on primary key column automatically,we create on non_primary columns only.
+
+*Function Based Index:
+*If  index is created based on function then it is called "Function based Index".
+*12_11_2022: 
+*set autotrace on explain
+*create index IF15 on emp(lower(ename));
+*select * from emp where lower(ename)='smith'
+/
+*This is called function based Index.
+*Note:String compare case sensitive SMITH not equal to smith.
+*Bitmap Index:
+*Stores bits 0's and 1's only.
+*Bitmap Index is created on low cardinality columns.
+*Low cardinality column:
+*A column which has less distinct values.
+eg:
+Bitmap Index
+eg:Gender
+M/F..low cardinality column.
+
+*High cardinality column:
+*A column which has more distinct values.
+Eg:B_tree Index
+Empno high cardinality column.
+*create bitmap index IB16 on std1(gender)
+/
+*select * from std1 where gender='M'
+/
+*Note:If 1 is their selected
+         0 is not selected.
+*How Bitmap index performing:
+*Comaring Bits is faster then values that why it improves the performance.
+*set autotrace off
+*Note:All index information maintain.
+*User_Indexes:
+*select Index_name from user_indexes
+/
+*When we drop a table,does it drops index?
+A:Yes
+*Flashback table std1 to before drop;
+*Note:when we drop table index will drop but when we flashback table again index we will be add but in different name.
+*select * from std1 where gender='M'
+/
+
+
+*SEQUENCES:----------------28-02-2023
+*Note:Is a database Object.
+*Used to create sequential integers.
+*Syntax:
+Create sequence <sequence_name>
+[Increment by <value>]
+[Start with <value>]
+[maxvalue <value>]
+[minvalue <value>]
+[cycle/no cycle]
+[cache <size>/no cache];
+
+*Create sequence s1;
+Note:default         default values
+Increment  by          1
+Start with             1
+maxvalue              10 power 28
+minvalue              1
+nocycle               no cycle type
+cache <size>          20
+
+*Sequence has 2 pseudo column.
+a)CURRVAL=>return current value in the sequence.
+b)NEXTVAL=>returns next value in the sequence.
+Note:syntax:
+sequence_name.pseudo_column
+*select s101.nextval from dual
+/
+*select s101.currval from dual
+/
+*create sequence s102
+start with 1
+increment by 1
+maxvalue 5
+/
+*insert into cust100 values(s102.nextval,'aaa')
+/
+*13_11_2022:
+
+*insert into course values(s105.nextval,'aaa');
+*Nocycle:
+*Note:After reaching maxvalue it stops.
+*Starts from "start with" value & generate next value upto 'maxvalue',after reaching maxvalue it stops.
+*Start with10..............50maxvalue stops.
+*cycle:
+*Starts from "start with" value & generates nextvalue upto maxvalue,after reaching maxvalue,it will reset to minvalue.
+*To improve the performance value will be loaded in cache memory.
+*create sequence s109
+start with 100
+increment by 1
+maxvalue 500
+minvalue 100
+cycle
+nocache
+/
+*Advantages:
+*It improve the perfomance.
+
+*Note:Cache value must be less than one cycle.
+*Default value of cache 20.
+*Always cache size must be less than one cycle.
+*create sequence s110 start with 1
+increment by 1
+maxvalue 10
+minvalue 1
+cycle
+cache 9
+/
+*Default value               default
+start with                    1
+increment by                  1
+maxvalue                      10 power 28
+minvalue                      1
+                              nocycle
+cache                         20
+
+
+*User sequences:
+*Stores information about the sequences.
+*desc user_sequences;
+*select sequence_name from user_sequences
+/
+*Q:Can we use sequence in create command.
+A:Before 12'C version it was not possiable.
+From Oracle 12'c Version onwards,it is possible to use sequence.
+*Note:"Create command". We can specify sequence as default for a column.
+*create sequence s111 start with 1000
+increment by 1
+maxvalue 2000
+minvalue 1000
+nocycle
+cache 100
+/
+*create table std1(sid number(4) default(s111.nextval),sname varchar2(20))
+/
+*insert into std1(sname) values('aaa')
+/
+*update emp1 set empno=s111.nextval
+/
+*alter sequence s101 maxvalue 100
+/
+*alter sequence s105 minvalue 10
+/
+*select sequence_name,increment_by from user_sequences
+/
+*..............................................................................................
+
+**PL/SQL:
+*Tool of Oracle:
+a)SQL
+b)PLSQL
+
+SQL:
+*Non procedural Language.
+*We can write the queries.
+*We cannot write programs.
+PL/SQL:
+*Procedural Language.
+*We can write the programs.
+*Procedural Extension of SQL.
+*PL/SQL=SQL+Procedues.
+
+*Note:We are writting programs for database processing.
+*PL/SQL:
+*PL/SQL is used to write PL/SQL programs.
+*PL/SQL programs is a set of SQL & PL/SQL statements.
+
+*14_11_2022:
+*Note:We are writing programs for database processing..
+*PL/SQL:
+*PL/SQL is used to write PL/SQL programs.
+*PL/SQL programs is a set of SQL & PL/SQL statements.
+Advantages of PL/SQL or features of PL/SQL.
+*Better performance .
+*Provide conditional control structure.
+*Provides looping control structures.
+*Provides modular programming.
+*Provides reusability.
+*Provides Excepting handling.
+*Provides security.
+Note:To perform database operation on database we are writing the programs.
+*Better performance:
+*Client........Oracle server
+1 SQL
+1 query
+1time........response...
+
+*Every time SQL sending 1 Query and then Oracle giving response of 1 Query.
+*10 Query 
+10 times 
+*SQL sending request.
+*Client
+PL/SQL...................Oracle
+10 request in 
+one prgram...................1request....
+*Automatically performance improved.
+*with single request multiple query.
+*with single request multiple query write in one program sending one 1 request then oracle giving 1 response.
+*Provides conditional control structures.
+*If..then
+*If ..then ..else.
+*condition=>true=>commit
+*condtional=>false=>Rollback.
+*If p>40 delete
+else update.
+*Conditional control structure means are used execute the statement based one condtion.
+*Provides looping control structures.
+*For loop
+*while loop.
+*Simple loop
+*Looping control structures are used to execute the statement repeatedly.
+*Ex:update query 10 times.
+*Insert query 10 times.
+*Provides Modular programming:
+*Modular programming means divides big program into parts.
+* Procedures or Functions or Packages or Triggers.
+*Procedure..1
+*Procedure..2
+.
+.
+.
+*Improves understandability.
+*Decreases length of codes.
+
+*Provides reusability:
+*We write code only once. But we can use that code for any number of times.
+*Any authorized person can use.
+*Provides security:
+*Any DB application can use.
+
+*App1................................................
+App2..................................................Oracle.....DB
+App3....only authorized user can use these applications.
+Appn....................................................
+*DBA handle this only authorized person can use this.
+*DB can be stored in centralized location.
+*Automaticalyy security will be their.
+*PL/SQL programs contains blocks:
+*a)Anonymous blocks.
+b)Name Block[Procudures,Functions,Triggers,Packages]
+*Anonymous Block:
+*Structure of PL/SQL Programs:
+*Basic structure programs:
+Declare
+<Delaration>[optional]
+Begin
+<Execution part> [Mandatory]
+End;
+/
+*Printing data on output screen:
+Dbms_output.put_line(<sring>);
+*Program to print "Hello":
+Begin
+Dbms_output.put_line('hello');
+end;
+/
+PL/SQL procedure successfully completed.
+
+*By default ,data will not be sent to output.
+*To send data to the output,we write:
+Note:SET SERVEROUTPUT ON
+
+*For write programs we use Text Editors
+Notepad
+Edit Plus
+Notepad++
+*IDES=>Eclipse Intellij Net Beams..
+Develop,compile,run.
+.
+.All in one place.
+*SQLPLUS=>Comile & Run
+*Ides,SQL DEVELOPER,TOAD....Write the program  develop,compiler,run
+
+*begin
+dbms_output.put_line('WELCOME TO PL/SQL PROGRAMS');
+end;
+/
+*@F:\PL-SQL NOTES\welcome.SQL
+*Get F:\PL-SQL NOTES\Welcome.sql
+*15-11-2022:
+*Data Type in PL/SQL:
+*Number(p)
+*Number(p,s)
+*Char(n)
+*varchar2(n)
+*nchar(n)
+*nvarchar2(n)
+*date
+*timestamp
+*binary_integer
+*pls_integer
+*binary float
+*binary_double
+*boolean
+*Blob
+*clob
+*bfile
+...
+*Declaring variable & Assigning value:
+*Syntax for variable data type:
+*<variable_name> <data type>;
+*ex:
+x number(4);
+a date;
+y varchar2(20);
+
+*Assigning values:
+<variable>:=<value>/<variable>/<expression>;
+
+*Q:Program to add two numbers:
+x
+y
+z
+*sql
+declare 
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=20;
+y:=50;
+z:=x+y;
+dbms_output.put_line(z);
+end;
+/
+
+*Read values from keyboard:
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x+y;
+dbms_output.put_line('sum of'||x||'and'||y||'is'||z);
+end;
+/
+...
+*Control strucure:
+a)Conditional control structure
+b)looping
+c)Jumping
+*The flow of execution of statements 3 types:
+*conditional:
+Note:
+a)If-then
+b)If-then-else
+c)If-then-elsif
+d)Nested if
+e)case
+
+*Looping:
+a)While loop
+b)For loop
+c)Simple loop
+
+*Jumping
+a)Goto
+b)Exit
+c)Exit when
+
+*Conditional control structure:=
+Execute the statement based on condition
+a)If-then
+b)If-then-else
+c)If-then_elsif
+d)Nested if
+e)case
+
+*Note :PL/SQL programming for database operation
+
+*If-then
+syntax:
+if <condition> then
+//statement
+end if;
+
+*Program to check whether the person is eligible for vote ot not:
+
+Declare
+n number(4);
+begin
+n:=&n;
+if n>=18 then
+dbms_output.put_line('eligible for vote');
+end if;
+end;
+/
+
+*If-then else
+Syntax:
+If <condition> then
+//statement
+else
+//statement
+end if;
+
+*Given number is even or odd
+
+Declare
+n number(4);
+begin
+n:=&n;
+if mod(n,2)=0 then
+dbms_output.put_line('even');
+else
+dbms_output.put_line('odd');
+end if;
+end;
+/
+
+*If-then-elsif:
+syntax:
+if <condition_1> then
+//statement
+elsif <condition_2> then
+//statement
+elsif <condition_3> then
+//statement
+else
+//statement
+end if
+........
+*Program to check whether the given number is positive or negative or zero
+
+Declare
+n number(4);
+begin
+n:=&n;
+if n>0 then
+dbms_output.put_line('positive');
+elsif n<0 then
+dbms_output.put_line('negative');
+else
+dbms_output.put_line('zero');
+end if;
+end;
+/
+-------------------27-01-2023
+*Nested if:
+Note:Writing 'if' in another 'if' is called 'nested if'
+*Syntax:
+If <condition_1> then
+If <condition_2> then
+// statement
+end if;
+end if;
+
+*eg:
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=&z;
+if x>y then
+if x>z then
+dbms_output.put_line('x is bigger');
+end if;
+else
+if y>z then
+dbms_output.put_line('y is bigger');
+else
+dbms_output.put_line('z is bigger');
+end if;
+end if;
+end;
+/
+
+or
+
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=&z;
+if x>y then
+if x>z then
+dbms_output.put_line('x is big');
+end if;
+elsif y>z then
+dbms_output.put_line('y is big');
+else
+dbms_output.put_line('z is big');
+end if;
+end;
+/
+...
+*Case:
+a)Simple case...can check equality condition.
+b)Searched case..can check non_equality condition.
+Syntax:
+For
+a) simple case:
+syntax:
+case <expression>
+when <value> then
+<statement>
+when <value> then
+<statement>
+when <value> then
+<statement>
+.
+.
+.
+else
+<statement>
+end case;
+
+B)Searched case:
+Syntax:
+case
+when <condition> then
+<statement>
+when <condition> then
+<statement>
+when <condition> then 
+<statement>
+.
+.
+.
+else
+<statement>
+end case;
+....
+Simple case Example:
+Q:Find given number is even or odd:
+declare
+n number(4);
+begin
+n:=&n;
+case mod(n,2)
+when 0 then
+dbms_output.put_line('even');
+when 1 then
+dbms_output.put_line('odd');
+end case;
+end;
+/
+
+*Searched case Example:
+*Find biggest number among 3 vales.
+
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=&z;
+case
+when x>y and x>z then
+dbms_output.put_line('x is big');
+when y>x and y>z then
+dbms_output.put_line('y is big');
+when z>x and z>y then
+dbms_output.put_line('z is big');
+else
+dbms_output.put_line('equal');
+end case;
+end;
+/
+
+*Looping conditional control structure:
+are used execute the statement repeatedly.
+a)while loop:
+Syntax:
+while <condition>
+loop
+//statement
+end loop;
+
+*Program to print number from 1 to 10;
+declare
+i int;
+begin
+i:=1;
+while i<=10
+loop
+dbms_output.put_line(i);
+i:=i+1;
+end loop;
+end;
+/
+
+..........
+declare
+i int;
+n int;
+begin
+i:=1;
+n:=&n;
+while i<=n
+loop
+dbms_output.put_line(i);
+i:=i+1;
+end loop;
+end;
+/
+
+....
+*For Loop:
+syntax:
+for <variable> in <lower>..
+                          <upper>
+loop
+//statement
+end loop;
+
+Declare
+i int;
+begin
+i:=1;
+for i in 1..10
+loop
+dbms_output.put_line(i);
+end loop;
+end;
+/
+.....
+*Note:We have no need to declare loop variable i .Implimently it will be declared as number type.
+*Scope of loop variable is limited to loop only.
+*Loop variable will be incremented by 1 by default.
+
+*18-11-2022:
+
+*Simple loop:Syntax
+Loop
+statement;
+Exit when <condition>;
+end loop;
+
+*
+Declare
+i int;
+begin
+i:=1;
+loop
+dbms_output.put_line(i);
+i:=i+1;
+Exit when i>5;
+End loop;
+end;
+/
+............
+*Jumping control control structure
+Goto:
+Note:Is used to transfer the control to specified label.
+*syntax:
+<<label_name>>
+.....
+.....
+goto label_name;...Back word jumping
+
+or
+goto label_name;
+.....
+.....
+<<label_name>>...Jumping for word
+
+*For word
+*Program to print numbers from 1 to 4 using goto:
+Declare
+i int;
+begin
+i:=1;
+<<nareshit>>
+dbms_output.put_line(i);
+i:=i+1;
+If i<<=4 then
+goto nareshit;
+end if;
+end;
+/
+.......
+begin
+dbms_output.put_line('hello');
+goto xyz;
+dbms_output.put_line('hello');
+<<xyz>>;
+dbms_output.put_line('welcome');
+end;
+/
+..............
+
+*Exit
+Note:It can be used in loop only.
+*It is used to terminate the loop in the middle of execution.
+*Begin
+For i in 1..10
+loop
+dbms_output.put_line(i);
+If i=5 then
+exit;
+end if;
+end loop;
+end;
+/
+..............
+*Exit when
+begin
+for i in 1..10
+loop
+dbms_output.put_line(i);
+exit when i=5;
+end loop;
+end;
+/
+............
+
+*Using SQL statement in PL/SQL:----------------------02-03-2023
+DDL
+DML
+DQL
+DQL/DRL
+ACL
+TCL
+Note:In PL/SQL we can DML=>Insert,update,Delete,Insert all,merge.
+DQL/DRL =>select
+TCL=>commit
+rollback
+savepoint
+*Note:we cannot use DDL & ACL commands in PL/SQL program.
+*But we use DDL & ACL in Dynamic SQL.
+*syntax of select command in PL/SQL.
+select <column_list> into <variable_list> from <Table_name> where <condition>;
+*Eg:
+select ename into x from emp where empno=7987;
+
+*Program to display emp name of given empno;
+*declare
+v_empno emp.empno%type;
+v_ename emp.ename%type;
+begin
+v_empno:=&empno;
+select ename into v_ename from emp where empno=v_empno;
+dbms_output.put_line(v_ename);
+end;
+/
+......
+declare
+v_empno emp.empno%type;
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+v_empno:=&empno;
+select ename,sal into v_ename,v_sal from emp where empno=v_empno;
+dbms_output.put_line(v_ename||' '||v_sal);
+end;
+/
+...........
+*Attribute related data types:
+*%type
+%rowtype
+
+*%type refers to data of a column.
+*Ex V_ename emp.ename%type;
+*Note:It avoids mismatch between data type & field size of variable.
+Declare
+v_empno emp.empno%type;
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+v_empno:=&empno;
+select ename,sal into v_ename,v_sal from emp where empno=v_empno;
+dbms_output.put_line(v_ename||' '||v_sal);
+end;
+/
+.................
+*%rowtype:
+*refer to table row type.
+*It can hold one record.
+*v_emprec emp%rowtype;
+select * into v_emprec from emp where empno=7782;
+
+Advantages:
+*It decreases number of variable .
+*reduces the complexity.
+*Display ename,job,sal,hiredate,deptno of given empno.
+*declare
+v_empno emp.empno%type;
+v_emprec emp%rowtype;
+begin
+v_empno:=&empno;
+select * into v_emprec from emp where empno=v_empno;
+DBMS_OUTPUT.PUT_LINE(v_emprec.ename||' '||v_emprec.sal);
+end;
+/
+...................
+declare
+v_empno emp.empno%type;
+v_emprec emp%rowtype;
+begin
+v_empno:=&empno;
+select * into v_emprec from emp where empno=v_empno;
+DBMS_OUTPUT.PUT_LINE(v_emprec.ename||' '||v_emprec.sal);
+end;
+/
+...............
+declare
+v_empno emp.empno%type;
+v_emprec emp%rowtype;
+begin
+v_empno:=&empno;
+select * into v_emprec from emp where empno=v_empno;
+dbms_output.put_line(v_emprec.ename||' '||trunc((sysdate-v_emprec.hiredate)/365));
+end;
+/
+*...
+*19-11-2022:
+
+*Program to calculate experience of an employee.If experience is >40 then remove record.
+declare
+v_empno emp1.empno%type;
+v_hiredate emp1.hiredate%type;
+v_exp number(4);
+begin
+v_empno:=&empno;
+select hiredate into v_hiredate from emp1 where empno=v_empno;
+v_exp:=trunc((sysdate-v_hiredate)/365);
+if v_exp>=40 then
+delete from emp1 where empno=v_empno;
+dbms_output.put_line('record deleteed'||v_exp);
+end if;
+end;
+/
+................
+*Program to calculate emp experience based on experience increases salary as follows:
+40>20% increase
+otherwise 10% of given empno.
+*----------------------------------16-02-2023
+
+declare
+v_empno emp.empno%type;
+v_sal emp.sal%type;
+v_exp number(4);
+v_hiredate emp.hiredate%type;
+begin
+v_empno:=&empno;
+select hiredate into v_hiredate from emp where empno=v_empno;
+v_exp:=trunc((sysdate-v_hiredate)/365);
+if v_exp>40 then
+update emp set sal=sal+sal*0.2 where empno=v_empno;
+dbms_output.put_line('salary hike 0.2'||v_exp);
+else
+update emp set sal=sal+sal*0.1 where empno=v_empno;
+dbms_output.put_line('salary increased 0.1'||v_exp);
+end if;
+end;
+/
+
+.............................................18-01-2023
+declare
+v_empno emp.empno%type;
+v_sal emp.sal%type;
+v_amt number(4);
+begin
+v_empno:=&empno;
+v_amt:=&amt;
+select sal into v_sal from emp where empno=v_empno;
+update emp set sal=v_sal+v_amt where empno=v_empno;
+if v_sal>5000 then
+rollback;
+else
+commit;
+dbms_output.put_line(v_sal);
+end if;
+end;
+/
+
+
+.....
+............................................03-03-2023
+declare
+v_empno emp.empno%type;
+v_job emp.job%type;
+v_per int;
+begin
+v_empno:=&empno;
+select job into v_job from emp where empno=v_empno;
+if v_job='MANAGER' then
+v_per:=0.25;
+elsif v_job='CLERK' then
+v_per:=0.15;
+else
+v_per:=0.1;
+update emp set sal=sal+v_per where empno=v_empno;
+dbms_output.put_line(v_job);
+end if;
+end;
+/
+..................................19-01-2023
+*20-11-2022:
+*Q:program to calculate tot,avrg & result of given stdid.Then insert records into results table.---------------04-03-2023
+
+declare
+v_sid std.sid%type;
+v_stdrec std%rowtype;
+v_resrec result%rowtype;
+begin
+v_sid:=&sid;
+select * into v_stdrec from std where sid=v_sid;
+v_resrec.tot:=v_stdrec.m1+v_stdrec.m2+v_stdrec.m3;
+v_resrec.avrg:=v_resrec.tot/3;
+if v_stdrec.m1>=40 and v_stdrec.m2>=40 and v_stdrec.m3 >=40 then
+v_resrec.results:='PASS';
+else
+v_resrec.results:='FAIL';
+end if;
+insert into result values(v_sid,v_resrec.tot,v_resrec.avrg,v_resrec.results);
+dbms_output.put_line('records inseted');
+end;
+/
+*Program to update the emp sal of given empno.Increase sal based on deptno as follows:
+10=>20%
+20=>10%
+30=>15%
+
+declare
+v_empno emp.empno%type;
+v_deptno emp.deptno%type;
+v_per number;
+begin
+v_empno:=&empno;
+select deptno into v_deptno from emp where empno=v_empno;
+if v_deptno=10 then
+v_per:=0.2;
+elsif v_deptno=20 then
+v_per:=0.1;
+elsif v_deptno=30 then
+v_per:=0.15;
+else
+v_per:=0.05;
+end if;
+update emp set sal=sal+sal*v_per where empno=v_empno;
+dbms_output.put_line('records updated');
+end;
+/
+.....
+*Program to demostrate nested if.
+Declare
+v_acno account.acno%type;
+v_bal account.bal%type;
+v_amt int;
+v_type char(1);
+begin
+v_acno:=&acno;
+v_amt:=&amt;
+v_type:=&type;
+select bal into v_bal from account where acno=v_acno;
+if v_type='W' then
+if v_amt>v_bal then
+dbms_output.put_line('insufficient balance');
+else
+update account set bal=bal-v_amt where acno=v_acno;
+dbms_output.put_line('amount debited from u r accounts');
+end if;
+elsif v_type='D' then
+update account set bal=bal+v_amt where acno=v_acno;
+dbms_output.put_line('amount credited in u r accounts');
+else
+dbms_output.put_line('invalid account');
+end if;
+end;
+/
+....................................................................05-03-2023
+*Using Built-in functions in PL/SQL:--------------27-01-2023
+Q:Program to display no.of employees whose comm is null:
+
+Declare
+v_noofemp int;
+begin
+select count(*) into v_noofemp from emp where comm is null;
+dbms_output.put_line('no.of employees whose comm is null'||v_noofemp);
+end;
+/
+..............
+declare
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+select ename,sal into v_ename,v_sal from emp where sal=(select max(sal) from emp);
+dbms_output.put_line(v_ename||' '||v_sal);
+end;
+/
+
+.....
+declare
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+select ename,sal into v_ename,v_sal from emp where sal=(select max(sal) from emp where sal<(select max(sal) from emp));
+dbms_output.put_line(v_ename||' '||v_sal);
+end;
+/
+..............
+*Cursors:
+Note:Used to process the multiple rows.
+*Previous concept:
+*To hold 1 value take a variable.
+eg:select ename into v_ename from emp where empno=7369;
+*To hold 2 values take 2 variables.
+Eg:select ename,sal imto v_ename,v_sal from emp where empno=1001;
+*To hold entire row we use rowtpe variable.
+eg:emprec emp%rowtype;
+select * into emprec from emp where empno=1001;
+*Note:
+To hold multiple records, we use cursors.
+*Process:
+When PL/SQL program submitting query to oracle instance oracle goes to database & query will executed that records that result retrieve the data that data will copied into oracle instance.Now oracle instance have rows & columns.
+*To access these memory location name is required.
+*To create name for the memory location we are using cursors.
+*Cursor name holds address of the memory location.In that address data will their.That data will access by cursor.Cursor is point to memory location.
+That why we are cursors hold set of rows.Fetch the rows one by one process in PL/SQL program.
+*Cursor is a reference or point to memory location of oracle instance.
+
+**To use cursor,we have following 4 steps:
+*Step1(I):Declare
+*Step(II):Open
+*Step(III):Fetch
+*Step(IV):Close
+
+*Declaring cursor:
+Syntax:
+Cursor <cursor_name> is <select statement>;
+eg:
+Cursor c1 is select ename,sal from emp;
+*When we declare the cursor ,cursor variable will be created.
+*Ex:
+C1 variable will be created.
+*Open Cursor:
+Syntax:
+Open <Cursor_name>;
+Eg:Open c1;
+..............now the select query submitted to oracle and Oracle execute this query result will be copied into oracle instance.
+*This memory location address will be given to c1.
+*Now we can access the data.
+*C1 pointing to set of rows.
+*select query will be submitted to oracle.
+*It executes query & result will be copied into oracle instance.
+*Now this memory location address will be given to cursor c1.
+*Now c1 is set of rows.
+**Fetch cursor:
+*Fetching records from cursor:
+Syntax:
+*Fetch <cursor_name> into <variable_list>;
+eg:
+Fetch c1 into x,y..;
+*One fetch statement can fetch one record only.
+*Note:
+*To fetch multiple records fetch statement in loop.
+*One fetch statement can fetch 1 records only.
+**Closing cursor:
+Syntax:
+Close <cursor_name>;
+Eg:Close c1;
+when cursor will be close then reference will be gone.
+*Programs to display ename & salaries.
+declare
+cursor c1 is select ename,sal from emp;
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+open c1;
+Fetch c1 into v_ename,v_sal;
+dbms_output.put_line(v_ename||' '||v_sal);
+close c1;
+end;
+/
+*
+
+declare
+cursor c1 is select ename,sal from emp;
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+open c1;
+loop
+Fetch c1 into v_ename,v_sal;
+exit when c1%notfound;
+dbms_output.put_line(v_ename||' '||v_sal);
+end loop;
+close c1;
+end;
+/
+.......
+Cursor Attributes:
+*%Found:
+Return true or False
+Fetch ..successfully..true
+Fetch..unsuccessfully..False.
+%Notfound:
+%Rowcount
+%Isopen
+
+*%notfound:
+Fetch successfully..false
+Fetch unsuccessfully..true.
+
+declare
+cursor c1 is select ename,sal from emp;
+v_ename emp.ename%type;
+v_sal emp.sal%type;
+begin
+open c1;
+loop
+fetch c1 into v_ename,v_sal;
+exit when c1%notfound;
+dbms_output.put_line(v_ename||' '||v_sal);
+end loop;
+end;
+/
+*Date:21-11-2022:
+
+*Program to display empno,ename,job,sal of all employees.
+Declare
+cursor c1 is select empno,ename,job,sal from emp;
+v_empno emp.empno%type;
+v_ename emp.ename%type;
+v_job emp.job%type;
+v_sal emp.sal%type;
+begin
+open c1;
+loop
+fetch c1 into v_empno,v_ename,v_job,v_sal;
+Exit when c1%notfound;
+dbms_output.put_line(v_empno||' '||v_ename||' '||v_job||' '||v_sal);
+end loop;
+close c1;
+end;
+/
+...............
+
+Declare
+cursor c1 is select * from emp;
+v_emprec emp%rowtype;
+begin
+open c1;
+loop
+fetch c1 into v_emprec;
+dbms_output.put_line(v_emprec.empno||' '||v_emprec.ename||' '||v_emprec.job||' '||v_emprec.sal);
+end loop;
+close c1;
+end;
+/
+................
+
+*Note:In real time ,mostly we use "For" Loop to work with cursors.
+
+*Numeric for Loop:
+Syntax:
+For<var> in <Lower>..<Upper>
+Loop
+//Statement
+end loop;
+..............
+*Cursor for Loop
+Syntax:
+For <var> in <cursor_name>
+loop
+//statement
+end loop;
+..............
+*Note:Loop variable will be declared implicity as % rowtype.
+*no need to open the cursor.
+*no need to fetch the records from cursor.
+*no need to close the cursor.
+
+Note:All above things will done implicity.
+
+*Eg:
+For r in c1
+loop
+dbms_output.put_line(r.ename||' '||r.sal);
+end loop;
+.................
+*Declare
+cursor c1 is select * from emp;
+begin
+for r in c1
+loop
+exit when c1%notfound;
+dbms_output.put_line(r.ename||' '||r.sal);
+end loop;
+end;
+/
+................
+*Program to find sum(sal) of all employees without using sum function.
+declare
+cursor c1 is select sal from emp;
+v_sal emp.sal%type;
+v_sum int:=0;
+begin
+open c1;
+loop
+fetch c1 into v_sal;
+exit when c1%notfound;
+v_sum:=v_sum+v_sal;
+end loop;
+dbms_output.put_line(v_sum);
+close c1;
+end;
+/
+
+.................
+declare
+cursor c1 is select sal from emp;
+v_sum int:=0;
+begin
+for r in c1
+loop
+exit when c1%notfound;
+v_sum:=v_sum+r.sal;
+end loop;
+dbms_output.put_line(v_sum);
+end;
+/
+..................
+Program to display all employee names by separating them using,out put smith,allen....etc.
+....................................................................................................06-03-2023
+declare
+cursor c1 is select ename from emp;
+s varchar2(500);
+begin
+for r in c1
+loop
+exit when c1%notfound;
+s:=s||r.ename||',';
+end loop;
+dbms_output.put_line(rtrim(s,','));
+end;
+/
+................
+*Note:After 11g Onwards LISTAGG()
+Listagg()
+Used to combine column values.
+Syntax:
+Listagg(column_name,delimeter) within 
+group(order by column_name asc/desc);
+Example:
+select listagg(ename,',') within group(order by ename,',') name from emp;
+/
+*select deptno,listagg(ename,',') within group(order by ename asc) name from emp group by deptno
+/
+*Organisation increases salary based on experience..................07-03-2023
+
+declare
+cursor c1 is select * from raise_sal;
+r raise_sal%rowtype;
+begin
+open c1;
+loop
+fetch c1 into r;
+exit when c1%notfound;
+update emp set sal=sal+(sal*r.per/100) where empno=r.empno;
+end loop;
+dbms_output.put_line('salary updated');
+close c1;
+end;
+/
+...............
+
+Declare
+cursor c1 is select * from std;
+sr std%rowtype;
+rr result%rowtype;
+begin
+open c1;
+loop
+fetch c1 into sr;
+exit when c1%notfound;
+rr.tot:=sr.m1+sr.m2+sr.m3;
+rr.avrg:=rr.tot/3;
+if sr.m1>=40 and sr.m2>=40 and sr.m3>=40 then
+rr.results:='PASS';
+else
+rr.results:='FAIL';
+end if;
+insert into result values(sr.sid,rr.tot,rr.avrg,rr.results);
+end loop;
+dbms_output.put_line('records inserted'||c1%rowcount);
+close c1;
+end;
+/
+.............
+*Date:22-11-2022:
+
+*Ref Cursor:.................................................08-03-2023
+*constant=>
+Once a value is assigned we cannot change that during program execution.
+Ex:x constant number(4):=50;
+x:=100/invalid
+Variable:
+It can be changed during program execution.
+x number(4);
+......
+x:=100;
+*Normal cursor=>Just like constant.If one select statement assigned to cursor,it will not change during program execution.
+Ex:declare
+cursor c1 is select * from emp;
+Ref cursor=>Just like variable.
+*Static cursor.
+*Ref cursor:=Just like variable.
+select statement can be changed during program execution.
+*dynamic cursor.
+*Declaring ref cursor:
+*To declare ref cursor variable use data type "sys_refcursor".
+*eg:Declare
+c1 sys_refcursor;
+Assigning Cursor:
+Open <cursor_name> for <select statement>;
+Ex:
+Open c1 for select * from emp;
+......
+......
+.....
+open c1 for select * from dept;
+
+*We can use refcursor as procedure parameter.
+*demo(sys_refcursor)=>x,y=>parameters.
+*Advantages:=
+*can be used for multiple select statements.
+* can be used as procedure parameter.
+........
+Example program on refcursor:
+Declare
+c1 sys_refcursor;
+r1 emp%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.ename||' '||r1.sal);
+end loop;
+close c1;
+end;
+/
+...............
+declare
+c1 sys_refcursor;
+r1 emp%rowtype;
+r2 dept%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.ename||' '||r1.sal);
+end loop;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r2;
+exit when c1%notfound;
+dbms_output.put_line(r2.dname||' '||r2.loc);
+end loop;
+close c1;
+end;
+/
+...........
+declare
+c1 sys_refcursor;
+r1 emp%rowtype;
+r2 dept%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.ename||' '||r1.sal);
+end loop;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r2;
+exit when c1%notfound;
+dbms_output.put_line(r2.dname||' '||r2.loc);
+insert into dept1(deptno,dname) values(r2.deptno,r2.dname);
+end loop;
+close c1;
+end;
+/
+..........................................................01-05-2023
+declare 
+c1 sys_refcursor;
+r emp%rowtype;
+r1 dept%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r;
+exit when c1%notfound;
+dbms_output.put_line(r.empno||' '||r.ename||' '||r.sal);
+end loop;
+insert into emp_bkp13 select empno,ename,sal from emp;
+delete from emp_bkp10;
+insert into emp_bkp10 select * from emp_bkp13 where sal>4000;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.deptno||' '||r1.dname);
+end loop;
+insert into dept_bkp13 select deptno,dname from dept;
+delete dept_bkp10;
+insert into dept_bkp10 select * from dept_bkp13 where deptno=10;
+close c1;
+end;
+/
+
+
+
+
+create or replace procedure emp_log_details28 is
+c1 sys_refcursor;
+r1 emp%rowtype;
+r2 dept%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.ename||' '||r1.sal);
+end loop;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r2;
+exit when c1%notfound;
+dbms_output.put_line(r2.dname||' '||r2.loc);
+insert into dept1(deptno,dname) values(r2.deptno,r2.dname);
+end loop;
+close c1;
+end;
+/
+
+create or replace procedure emp_data_inserted_13 
+is 
+c1 sys_refcursor;
+r emp%rowtype;
+r1 dept%rowtype;
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r;
+exit when c1%notfound;
+dbms_output.put_line(r.empno||' '||r.ename||' '||r.sal);
+end loop;
+insert into emp_bkp13 select empno,ename,sal from emp;
+delete from emp_bkp10;
+insert into emp_bkp10 select * from emp_bkp13 where sal>4000;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.deptno||' '||r1.dname);
+end loop;
+insert into dept_bkp13 select deptno,dname from dept;
+delete dept_bkp10;
+insert into dept_bkp10 select * from dept_bkp13 where deptno=10;
+close c1;
+end;
+/
+
+
+
+create or replace procedure emp_log_details -------------------20-01-2023
+is
+c1 sys_refcursor;
+r1 emp%rowtype;
+r2 dept%rowtype;
+v_dname varchar2(20);
+v_deptno number(4);
+v_msg varchar2(2000);
+begin
+open c1 for select * from emp;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.empno||' '||r1.ename||' '||r1.sal);
+end loop;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into r2;
+exit when c1%notfound;
+dbms_output.put_line(r2.deptno||' '||r2.dname);
+end loop;
+close c1;
+open c1 for select * from dept;
+loop
+fetch c1 into v_dname,v_deptno;
+exit when c1%notfound;
+insert into dept1(deptno,dname) values(v_deptno,v_dname);
+end loop;
+close c1;
+exception
+when others then
+v_msg:=SQLERRM;
+end;
+/
+
+
+create or replace procedure proc_backup_empdept
+is
+c1 sys_refcursor;
+r emp%rowtype;
+r1 dept%rowtype;
+begin
+open c1 for select * from emp;
+delete from emp_bkp24;
+loop
+fetch c1 into r;
+exit when c1%notfound;
+dbms_output.put_line(r.empno||' '||r.ename||' '||r.deptno);
+insert into emp_bkp24 values(r.empno,r.ename,r.deptno);
+end loop;
+dbms_output.put_line('emp backup records inserted');
+close c1;
+open c1 for select * from dept;
+delete from dept_bkp24;
+loop
+fetch c1 into r1;
+exit when c1%notfound;
+dbms_output.put_line(r1.deptno||' '||r1.dname||' '||r1.loc);
+insert into dept_bkp24 values(r1.deptno,r1.dname,r1.loc);
+end loop;
+dbms_output.put_line('dept backup records inserted');
+close c1;
+end;
+/
+........
+declare
+v1_deptno number(4);
+v1_dname varchar2(20);
+begin
+v1_deptno:=&deptno;
+v1_dname:=&dname;
+insert into dept1(deptno,dname) values(v1_deptno,v1_dname);
+emp_log_details;
+end;
+/
+
+...............14-03-2023
+
+*Cursor=>is a pointer to memory location in ram to process multiple rows.
+*Steps used in cursor:
+a)Declare
+b)open
+c)fetch
+d)close
+......
+*types of cursors:
+Implicity Cursor:The cursor implicity to process select or dml statements.
+Implicity cursor name is SQL.
+*SQL%notfound
+*SQL%found
+*SQL%Isopen
+*SQL%Rowcount
+.............
+
+*Explicity cursor:
+The declared and defined by developer.
+2 Types:
+*Normal Cursor=>Can be used for one select statement.
+*Refcursor=>can be used for multiple statements.
+
+*Exception Handling:
+Exception=>Run time error.
+Errors are 3 types:
+a)System error
+b)Logic error
+c)Run time error
+
+*system error:
+Occur due to syntax mistakes.
+eg:miss,;
+*Logic error:=
+Occurs due logic mistakes.
+Eg:Addition requirement
+done substraction....logic mistake.
+
+*Run time errors:
+The error occurs at run time during program execution are called run time error.
+*Eg:
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x/y;
+dbms_output.put_line('quentient='||z);
+end;
+/
+
+....
+Note:Exception must be handled otherwise application will be terminated in the middle of exception.
+*Exception handling:
+The mechanism of handling run time error.
+*There are two types:
+a)System defined Exceptions.
+b)User defined Exceptions.
+*System defined Exceptions:
+Note:The Exception raised by the Oracle are called "system defined Exception".
+Ex:
+a)zero_divide
+b)Value_error
+c)no_data_found
+d)Too_many_rows
+e)Dup_val_on_Index
+User_Defined Exception:
+The exception declared and raised by the user are called "user_defined Exception".
+*Ex:abc,xyz,comm is null.
+
+*system defined Exceptions:-------------28-01-2023
+a)zero_divide
+b)No_data_found
+c)Value_error
+d)Too_many_rows
+e)Dup_val_on_index.
+
+Date:23-11-2022:
+*Zero_Divide:
+Exception will be raised when we try to divide with 0.
+*Example:
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x/y;
+dbms_output.put_line(z);
+end;
+/
+
+
+*Note:For exception handling include "Exception" block in program..................19-03-2023
+Syntax:
+declare
+<declaration_part>;
+begin 
+<Execution_part>;
+Exception
+when <Exception_name> then
+<handling_code>;
+when <Exception_name> then
+<handling_code>;
+...
+...
+...
+when others then
+<handling_code>;
+end;
+/
+.........
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x/y;
+dbms_output.put_line('qutient values='||z);
+Exception
+when zero_divide then
+dbms_output.put_line('cannot divide with zero');
+end;
+/
+
+*Value_error:
+This exception is raised when size is exceeded or invalid data entered.
+Example:
+
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x/y;
+dbms_output.put_line('quetient values='||z);
+exception
+when zero_divide then
+dbms_output.put_line('cannot divide with zero');
+when value_error then
+dbms_output.put_line('size exceeded or invalid data entered');
+end;
+/
+...........
+
+declare
+x number(4);
+y number(4);
+z number(4);
+begin
+x:=&x;
+y:=&y;
+z:=x/y;
+dbms_output.put_line('quetient='||z);
+exception
+when zero_divide then
+dbms_output.put_line('cannot divide with zero');
+when value_error then
+dbms_output.put_line('size exceeded or invalid data');
+when others then
+dbms_output.put_line('other error occur');
+end;
+/
+...............................................................
+Note:Others handle must be last.
+*Program to display ename & sal of given employee.
+Declare
+v_empno emp.empno%type;
+v_emprec emp%rowtype;
+begin
+v_empno:=&empno;
+select * into v_emprec from emp where empno=v_empno;
+dbms_output.put_line(v_emprec.ename||' '||v_emprec.sal);
+exception
+when value_error then
+dbms_output.put_line('size exceeded or invalid data entered');
+when no_data_found then
+dbms_output.put_line('data not found in table');
+end;
+/
+................
+Declare
+v_job emp.job%type;
+v_emprec emp%rowtype;
+begin
+v_job:=&job;
+select * into v_emprec from emp where job=v_job;
+dbms_output.put_line(v_emprec.ename||' '||v_emprec.sal);
+exception
+when value_error then
+dbms_output.put_line('size exceeded or invaid data entered');
+when no_data_found then
+dbms_output.put_line('data not present in system');
+when too_many_rows then
+dbms_output.put_line('rows more than one');
+end;
+/
+.........................................................20-03-2023
+*Dup_Val_On_index:
+This exception will be raised when we try to insert duplicate value in primary key or unique column.
+declare
+v_f1 t1.f1%type;
+v_f2 t1.f2%type;
+begin
+v_f1:=&f1;
+v_f2:=&f2;
+insert into t1 values(v_f1,v_f2);
+dbms_output.put_line('records inserted successfully');
+exception
+when dup_val_on_index then
+dbms_output.put_line('duplicate values not allowed');
+end;
+/
+.................
+*User Defined Exception:
+An Exception defined & raised by user is called user defined exception.
+
+*Two Steps:
+step1:
+Declare Exception:
+Syntax:
+Exception_name Exception;
+eg:
+abc exception;
+one_divide exception;
+Step2:
+*Raise the exception
+raise exception_name;
+raise abc;
+raise one_divide;
+
+*Program to divide 2 numbers when user try to divide with 0 or 1 raise the exception.
+declare
+x number(4);
+y number(4);
+z number(4);
+one_divide exception;
+begin
+x:=&x;
+y:=&y;
+if y=1 then
+raise one_divide;
+end if;
+z:=x/y;
+dbms_output.put_line(z);
+Exception
+when zero_divide then
+dbms_output.put_line('cannot divide with zero');
+when one_divide then
+dbms_output.put_line('cannot divide with 1');
+end;
+/
+......
+declare
+v_empno emp.empno%type;
+v_comm emp.comm%type;
+v_amt int;
+comm_is_null exception;
+begin
+v_empno:=&empno;
+v_amt:=&amt;
+select comm into v_comm from emp where empno=v_empno;
+if v_comm is null then
+raise comm_is_null;
+else
+update emp set sal=sal+v_amt where empno=v_empno;
+dbms_output.put_line('salary updated');
+end if;
+Exception 
+when comm_is_null then
+dbms_output.put_line('commision is null');
+end;
+/
+
+Date:24-11-2022:
+*Raise_application_error:
+In PL/SQL user_defined exception can be raised in 2 ways:
+Step1:
+Raise statement=>
+Raise exception_name;
+Step2:
+Raise_application_error=>
+Raise_application_error(error_code,error_message);
+
+Note:User defined error message we can use error number from -20000 to-20099....................22-03-2023
+
+declare
+v_empno emp.empno%type;
+v_amount int;
+v_comm emp.comm%type;
+begin
+v_empno:=&empno;
+v_amount:=&amount;
+select comm into v_comm from emp where empno=v_empno;
+if v_comm is null then
+raise_application_error(-20001,'updation is failed due commision is null');
+else
+update emp set sal=sal+v_amount where empno=v_empno;
+dbms_output.put_line('salary updated');
+end if;
+end;
+/
+.............
+Note:Raising exception & handling exception=>raise statement.
+Raise exception=>raise_application_error.
+
+...
+declare
+v_empno emp.empno%type;
+v_amt int;
+sal_update Exception;
+begin
+v_empno:=&empno;
+v_amt:=&amt;
+if to_char(sysdate,'dy')='thu' then
+raise sal_update;
+else
+update emp set sal=sal+v_amt where empno=v_empno;
+dbms_output.put_line('salary updated');
+end if;
+exception
+when sal_update then
+dbms_output.put_line('sun updation not allowed');
+end;
+/
+................
+*Pragma Exception_init:
+System-defined Exception:
+2 types:
+a)Named Exception
+b)Unnamed Exception
+*Named Exception:
+a)no_data_found
+b)value_error
+c)Zero_divide
+d)Dup_val_on_index
+e)Too_many_rows
+.................
+*Unnamed Exceptions:Error_codes & Error_messages
+No name is there.
+*For exception handling,exception block will be defined.In exception block with the help of exception name we handle the exception.
+*Pragma exception_init:
+is used to defined for unnamed errors.
+*Pragma=>is a directive[command]
+Exception_init()=>is a function.
+Pragma Exception_init(exception_name,error_code);
+syntax:
+Pragma exception_init(exception_name,error_code);
+Example:
+abc Exception;
+Pragma exception_init(exception_name,error_code);
+*check_violated exception
+Program to insert the records into emp11 table.
+we handle unique violate error & check violate.
+....
+
+declare
+v_empno emp11.empno%type;
+v_ename emp11.ename%type;
+v_sal emp11.sal%type;
+check_violated Exception;
+pragma Exception_init(check_violated,-02290);
+begin
+v_empno:=&empno;
+v_ename:=&ename;
+v_sal:=&sal;
+insert into emp11 values(v_empno,v_ename,v_sal);
+dbms_output.put_line('records inserted');
+exception
+when dup_val_on_index then
+dbms_output.put_line('duplicate values not allowed');
+when check_violated then
+dbms_output.put_line('salary must>3000');
+end;
+/
+............
+Date:25-11-2022:
+*Sub Programs:
+*Named PL/SQL Blocks:
+a)PROCEDURES
+b)Functions
+c)Packages
+d)Triggers
+Note:Procedures & Functions are called "Sub programs".Because these are called from other main program.
+*Advantages of sub programs:
+*Modular Programming
+*Reusability
+*Security
+*Can be called from front End Application(Like Java,Dotnet)
+*Better Performance
+
+*Modular Programming:
+Divide big programs into small parts.Every part is called "Sub program or Module".
+*Ex:Bank Application:
+Account opening
+Account closing
+withdraw
+deposit
+ money transfer
+
+*Reusability:
+*Define code only once .we can use that code for any number of times by calling.
+Ex:
+Dbms_output.put_line(string);
+money transfer....Oracle..............ATM Application
+                        ..................Bank Mobile Application
+                        ..................Net Banking
+
+*Any Application can use this money transfer.Money transfer is stored in centralized location secure will be their.
+*Security:Sub programs one stored in centralized location only centralized person can use .
+*Procedure created directly in the schema/user.
+*Stored procedure is stored as separate data object.
+*Syntax:
+create or replace procedure <name>
+(<argument_list>) is/as
+<declaration_part>
+begin
+<execution_part>
+end
+/
+...........
+Note:Package procedure:
+Procedure defined in package.
+Q:Write a procedure to add 2 numbers.
+create or replace procedure add2(x number,y number) as
+z number;
+begin
+z:=x+y;
+dbms_output.put_line('sum '||z);
+end;
+/
+.......
+We can call it by using 3 ways:
+a)From SQL Prompt
+b)From another PL/SQL Program.
+c)From front End application.
+....
+2 steps are required to use a procedure.
+*Define Procedure.
+*call the procedure
+.......
+Exec add2(100,200);
+
+*Begin
+add2(600,500);
+end;
+/
+...................
+decalre
+a number;
+b number;
+begin
+a:=&a;
+b:=&b;
+addnum(a,b);
+end;
+/
+...........
+
+*Different ways of passing parameters:
+3 ways:
+a)Positional Notation
+b)Named Notation
+c)Mixed Notation
+.............
+Positional Notation:
+Note:Parameters are mapped through the positions.
+*Procedure contains:
+a)Procedure Header
+b)Procedure body
+
+*Position Notation:
+addnum(10,20);
+Ist value passed Ist position
+2nd value passed 2nd position
+*Named Notation:
+Parameters are mapped throgh names.
+Ex:
+Addnum(y=>30,x=>20);
+............
+*Mixed Notification:
+Ex:
+Addnum(30,y=>40);
+*
+create or replace procedure display1(x number,y number,z number) is
+begin
+dbms_output.put_line('x='||x);
+dbms_output.put_line('y='||y);
+dbms_output.put_line('z='||z);
+end;
+/
+....................
+Note:After using named notion we cannot use position.
+*Types of parameters:
+Parameter:
+The variable declared in procedure header are called parameter.
+3 types parameters:
+a)In=>To get input we can use.
+b)Out=>To get out put we can use.
+c)In Out=>To get In & Out put we can use.
+Date:26-11-2022:
+*IN parameter:
+*Default one
+*Used to get values from calling program.
+*Read-only Parameters
+*We cannot change the parameter value in the procedure.
+*Note:Show error
+For showing errors.
+
+*Out Parameters:
+*Used to send the value to calling program.
+*Write only parameters.
+*We cannot pass value out parameter.
+
+Syntax:
+Parameter_name Parameter_type Parameter_data_type;
+Ex:
+x IN number;
+y OUT number;
+z IN OUT number;
+
+Note:Default parameter type is IN.
+*IN OUT Parameters:
+*Is used to receive value from calling program & send value to calling program.
+*Read,write parameter.
+
+*Addnum
+x=>IN
+y=>IN
+z=>OUT
+z:=x+y;
+........
+create or replace procedure addnum5(x IN number,y IN number,z OUT number) is
+begin
+z:=x+y;
+dbms_output.put_line(z);
+end;
+/
+
+....
+*variable a number
+Execute addnum5(1000,2000,:a);
+*Print a
+3000
+.....
+
+*Procedure to find biggest in 2 different numbers:
+Biggest2.
+
+Create or replace procedure Bigin2(x IN number,y In number,big OUT number) is
+begin
+If x>y then
+big:=x;
+else
+big:=y;
+end if;
+end;
+/
+.........
+declare
+a number;
+b number;
+c number;
+begin
+a:=&a;
+b:=&b;
+Bigin2(a,b,c);
+dbms_output.put_line('Biggest no.='||c);
+end;
+/
+......
+*Procedure to update emp sal:
+
+Create or replace procedure update_sal(p_empno IN emp.empno%type,p_amt IN number,p_sal OUT emp.sal%type) is
+begin
+update emp set sal=sal+p_amt where empno=p_empno;
+commit;
+select sal into p_sal from emp where empno=p_empno;
+end;
+/
+
+...........
+q:Procedure to write delete records:
+
+Create or replace procedure record_del(p_empno IN emp.empno%type) is
+begin
+delete from emp where empno=p_empno;
+dbms_output.put_line('deleted employee record');
+end;
+/
+..........
+
+create or replace procedure insert_records(p_empno IN emp22.empno%type,P_ename IN emp22.ename%type,p_sal IN emp22.sal%type) is
+begin
+insert into emp22 values(p_empno,p_ename,p_sal);
+dbms_output.put_line('records inserted successfully');
+end;
+/
+....................
+declare
+v_empno emp22.empno%type;
+v_ename emp22.ename%type;
+v_sal emp22.sal%type;
+check_violated Exception;
+Pragma Exception_init(check_violated,-02290);
+begin
+v_empno:=&empno;
+v_ename:=&ename;
+v_sal:=&sal;
+insert_records(v_empno,v_ename,v_sal);
+commit;
+dbms_output.put_line('records inserted');
+exception
+when dup_val_on_index then
+dbms_output.put_line('duplicate values not allowed');
+when check_violated then
+dbms_output.put_line('salary must be greater than 3000');
+end;
+/
+................
+*There 2 free defined functions.
+a)SQLERRM
+requirement returns error messages.
+b)SQLCODE
+requirement returns error codes
+................
+create or replace procedure insert_added(p_empno IN emp22.empno%type,p_ename IN emp22.ename%type,p_sal IN emp22.sal%type,p_msg OUT varchar2) is
+begin
+insert into emp22 values(p_empno,p_ename,p_sal);
+p_msg:='records inserted....!';
+exception
+when others then
+p_msg:=SQLERRM;
+end;
+/
+................
+*Working with Bank Application:
+*Write a procedure for withdraw operation:
+
+create or replace procedure Withdraw_Balance(p_acno IN account.acno%type,p_amt IN number,p_bal OUT account.bal%type) is
+v_bal account.bal%type;
+begin
+select bal into v_bal from account where acno=p_acno;
+if p_amt>v_bal then
+raise_application_error(-20050,'insufficient balance');
+else
+update account set bal=bal-p_amt where acno=p_acno;
+dbms_output.put_line('amount dedication in your account');
+select bal into p_bal from account where acno=p_acno;
+end if;
+end;
+/
+...........................................................26-03-2023
+Q:Define a procedure to deposit operation.
+
+create or replace procedure deposit_amt(p_acno IN account.acno%type,p_amt IN number,p_bal OUT account.bal%type) is
+begin
+update account set bal=bal+p_amt where acno=p_acno;
+select bal into p_bal from account where acno=p_acno;
+end;
+/
+............
+Define a procedure to Balance operation.
+Create or replace procedure balance_chk(p_acno IN account.acno%type,p_bal OUT account.bal%type) is
+begin
+select bal into p_bal from account where acno=p_acno;
+end;
+/
+.................
+*Pragma autonomous transaction:
+*Note:If a procedure as "Pragma autonomous transaction" a separate transaction will be created for procedure.
+*If we use rollback/commit in procedure,it will not affect in calling program transaction.
+*Example:
+create or replace procedure update_sal is
+begin
+update emp set sal=sal+2000 where empno=1001;
+Rollback;
+end;
+/
+..............
+begin
+update emp set sal=sal+1000 where empno=1001;
+update_sal;
+end;
+/
+........
+Note:Salary not updated because oracle treated entire one program.
+So.both procedure & main program will be cancelled due apply Rollback in procedure.
+
+Create or replace procedure update_salary is
+Pragma autonomous_transaction;
+begin
+update emp set sal=sal+2000 where empno=1001;
+rollback;
+end;
+/
+...
+begin
+update emp set sal=sal+2000 where empno=1003;
+update_salary;
+end;
+/
+................
+Note:Pragma autonomous_transaction separate the transactions.
+empno=1001 cancelled
+empno=1003 updated
+....................
+*Function:
+User defined functions:
+We can define our own function these are called "user defined functions".
+*Stored functions:
+*Packaged functions:
+*Stored function/stand alone function:
+A Function created in schema or user.
+*Packaged Function:
+A function defined in package.
+*Function:
+is a named PL/SQL block of statements that get executed on calling.
+....
+Note:DML operation insert,update,delete=>procedure.
+Note:DML operation=>procedure.
+Calculation or fetching records functions.
+......
+*calculation/fetching data ..select=>function
+*Function is defined to perform calculation/select/fetching operations.
+*Function returns the value is mandatory.
+*Syntax to define a function.
+Create or Replace Function <name>
+([parameter_list]) return <type>
+is/as
+<declaration_part>
+begin
+<execution_part>
+end;
+/
+................
+Q:Define a function to add two numbers.
+
+create or replace function add2num(x IN number,y IN number) return number is
+z number;
+begin
+z:=x+y;
+return z;
+end;
+/
+...
+
+select add2num(1000,2000) from dual;
+//3000
+...........
+3 ways:
+a)Called from SQL prompt.
+b)Called from PL/SQL program
+c)called from front end application like java/.net.
+Note:Using Execute command in procedure only not in function.
+
+*SQL Prompt:
+eg:
+
+select add2num(1000,2000) from dual;
+//3000
+................
+*Performing DML operation=>procedure
+*Calculation/select/fetching=>Function
+*If function as DML operation call it from select statement.
+
+Eg:
+Create or replace function update_sal10(p_empno IN emp.empno%type,p_amt IN emp.sal%type) return number is
+v_sal emp.sal%type;
+begin
+update emp set sal=sal+p_amt where empno=p_empno;
+commit;
+return v_sal;
+end;
+/
+.............
+Note:
+select update_sal10(1001,1000) from dual;
+Error.
+....
+Declare
+v_empno emp.empno%type;
+v_sal emp.sal%type;
+v_amt number;
+c number;
+begin
+v_empno:=&empno;
+v_amt:=&amt;
+select sal into v_sal from emp where empno=v_empno;
+c:=update_sal10(v_empno,v_amt);
+dbms_output.put_line(c);
+end;
+/
+..................................27-03-2023
+Note:With this we can understand DML operation is better use in procedure.
+But
+calling from another pl/sql procedure ok.
+................
+*Define a function to perform arithmetic operations.
+create or replace function calculation(x IN number,y IN number,op IN char) return number is
+begin
+if op='+' then
+return x+y;
+elsif op='-' then
+return x-y;
+elsif op='*' then
+return x*y;
+elsif op='/' then
+return x/y;
+end if;
+end;
+/
+.............
+select calculation(1000,2000,'+') from dual;
+Date:27-11-2022:
+*Define a function to calculate experience of an employee.
+create or replace function experience(p_empno IN emp.empno%type) return number is
+v_hiredate emp.hiredate%type;
+begin
+select hiredate into v_hiredate from emp where empno=p_empno;
+return trunc((sysdate-v_hiredate)/365);
+end;
+/
+..............
+select experience(1001) from dual;
+..............
+Define a function to check balance of customer.
+
+create or replace function balance(p_acno IN account.acno%type) return number is
+v_bal account.bal%type;
+begin
+select bal into v_bal from account where acno=p_acno;
+return v_bal;
+end;
+/
+..................
+select balance(1001) from dual
+/
+............
+*Top 5 salaried employees.
+*select * from emp order by sal desc;
+* select * from emp order by sal desc fetch first 5 rows only;
+Craete or replace function getno(n IN number) return sys_refcursor is
+c1 sys_refcursor;
+begin
+open c1 for
+select * from emp order by sal desc 
+fetch first n rows only;
+return c1;
+close c1;
+end;
+/
+...............
+select getno(5) from dual;
+........
+create or replace function deptno_wise(p_deptno IN emp.deptno%type) return sys_refcursor is
+c1 sys_refcursor;
+begin
+open c1 for
+select * from emp where deptno=p_deptno;
+return c1;
+close c1;
+end;
+/
+.............
+select deptno_wise(10) from dual;
+..................
+Q:Difference between Procedure & Functions:
+Procedure:
+*May or may not return the value.
+*Out parameters are used to return the value.
+*can return multiple values.
+*Is suitable to perform dml operation.
+*It cannot called from SQL command.
+
+Function:
+*Must return a value.
+*Return statement is used to return the value.
+*can return only one value.
+*It is not suitable to perform dml operations.
+*Function can be called from SQL command.
+....................
+Q:Can we define DML commands in Function?
+*Yes, But it is not recommended.
+we cannot call function from sql prompt.
+Q:Can we use return keyword in procedure.
+*can be used in 2ways.
+*Return without expression.
+ex:return
+*Return with expression.
+Eg:return x+y;
+*Yes,return without expression can be used.return with expression cannot be used.
+
+create or replace procedure demo_data is
+begin
+dbms_output.put_line('hi');
+dbms_output.put_line('bye');
+end;
+/
+....
+Execute demo_data;
+hi
+bye
+.......
+create or replace procedure demo_data1 is
+begin
+dbms_output.put_line('hi');
+return;
+dbms_output.put_line('bye');
+end;
+/
+................
+execte demo_data1;
+hi
+..........
+Note:Return means jumping from procedure.
+............
+create or replace procedure demo_data2 is
+begin
+dbms_output.put_line('hii');
+return 5;
+dbms_output.put_line('bye');
+end;
+/
+....Error
+Note:Return statement cannot contain an expression.
+
+............
+Q:can we out parameters in Fuction.
+Yes,But not recommened.
+.........
+User_Source:
+Maintai information about procedure,functions and packages.
+......
+desc user_source;
+*select name,type from user_source;
+Name
+Experience
+.
+.
+7 times
+Note:7 times code is their in experience.
+*select distinct name,type from user_source;
+*column name format a15
+*Note:Means that 15 character from the column.
+*drop procedure display;
+*drop function add2num;
+*Packages:
+*Package:
+*Named PL/SQL block.
+*Is a collection of procedures,functions,variables.....etc.
+*Is used to group the related procedures & functions.
+*Bank Application:
+*Package Bank:
+Opening_account
+Closing_account
+deposit
+withdraw
+checkbalance
+recent_transaction
+.....
+*To getting better management.
+*Advantages:
+*We can group related procedure & functions.
+*We can declare global variables.
+*Better management.
+*Better performance.
+................
+call 10 proc
+call 10 functions.............package
+..........
+First time it going to db 2nd time on wards directly execute from Ram.
+*Creating the Package:
+*Package contain 2 parts:
+a)Package specification:
+Declare the procedure,functions
+b)Package body:
+Define body of procedures & functions.
+...............................................28-03-2023
+*Package specification:
+syntax:
+create or replace package<name>
+is/as
+begin
+procedure declarations;
+Function declarations
+end;
+/
+...............
+Package body:
+syntax:
+Create or replace package body <name>
+is/as
+begin
+function definition
+procedure definition
+end;
+/
+......................
+*Package HR
+hire procedure
+fire procedure
+update_sal procedure
+Experience function
+gettopn function
+
+create or replace package HR_details29
+is
+procedure hire_details29(p_empno IN emp12.empno%type,p_ename IN emp12.ename%type,p_sal IN emp12.sal%type);
+procedure fire_details29(p_empno IN emp.empno%type);
+procedure update_sal29(p_empno IN emp.empno%type,p_amt IN number);
+function experience_details29(p_empno IN emp.empno%type) return number;
+function gettopn_details29(n IN number) return sys_refcursor;
+end;
+/
+
+create or replace package body HR_details29
+is 
+procedure hire_details29(p_empno IN emp12.empno%type,p_ename IN emp12.ename%type,p_sal IN emp12.sal%type)
+is
+begin
+insert into emp12 values(p_empno,p_ename,p_sal);
+dbms_output.put_line('records inserted');
+end hire_details29;
+procedure fire_details29(p_empno IN emp.empno%type)
+is
+begin
+delete from emp where empno=p_empno;
+dbms_output.put_line('records deleted');
+end fire_details29;
+procedure update_sal29(p_empno IN emp.empno%type,p_amt IN number)
+is
+begin
+update emp set sal=sal+p_amt where empno=p_empno;
+dbms_output.put_line('salary updated');
+end update_sal29;
+function experience_details29(p_empno IN emp.empno%type) return number
+is 
+v_hiredate emp.hiredate%type;
+begin
+select hiredate into v_hiredate from emp where empno=p_empno;
+return trunc(to_char(sysdate-v_hiredate)/365);
+end experience_details29;
+function gettopn_details29(n IN number) return sys_refcursor
+is
+c1 sys_refcursor;
+begin
+open c1 for
+select * from emp order by sal desc 
+fetch first n rows only;
+return c1;
+close c1;
+end gettopn_details29;
+end;
+/
+
+...........
+Date:28-11-2022:
+Create or replace package emp_details
+is
+procedure hire_details(p_empno IN emp22.empno%type,p_ename IN emp22.ename%type,p_sal IN emp22.sal%type);
+procedure fire_details(p_empno IN emp.empno%type);
+procedure update_sal_details(p_empno IN emp.empno%type,p_amt IN number);
+function experience_details(p_empno IN emp.empno%type) return number;
+end;
+/
+.............
+create or replace package body emp_details
+is
+
+procedure hire_details(p_empno IN emp22.empno%type,p_ename IN emp22.ename%type,p_sal IN emp22.sal%type)
+is
+begin
+insert into emp22 values(p_empno,p_ename,p_sal);
+dbms_output.put_line('records inserted');
+end hire_details;
+procedure fire_details(p_empno IN emp.empno%type)
+is
+begin
+delete from emp where empno=p_empno;
+dbms_output.put_line('records deleted');
+end fire_details;
+procedure update_sal_details(p_empno IN emp.empno%type,p_amt IN number) 
+is
+begin
+update emp set sal=sal+p_amt where empno=p_empno;
+dbms_output.put_line('salary updated');
+end update_sal_details;
+function experience_details(p_empno IN emp.empno%type) return number
+is 
+v_hiredate emp.hiredate%type;
+begin
+select hiredate into v_hiredate from emp where empno=p_empno;
+return trunc((sysdate-v_hiredate)/365);
+end experience_details;
+end;
+/
+............................
+Execute emp_details.hire_details(1005,'tarak',4000);
+..................30-03-2023
+Q:Create a package with name Bank and define following procedures & functions.
+
+Create or replace package Bank_Detail1
+is
+procedure opening_account1(p_acno IN account.acno%type,p_name IN account.name%type,p_bal IN account.bal%type);
+procedure closing_account1(p_acno IN account.acno%type);
+procedure withdraw_amt1(p_acno IN account.acno%type,p_amt IN number);
+procedure deposit_amt1(p_acno IN account.acno%type,p_amt IN number);
+function balance_chk1(p_acno IN account.acno%type) return number;
+end;
+/
+.................
+create or replace package body Bank_Detail1
+is
+procedure opening_account1(p_acno IN account.acno%type,p_name IN account.name%type,p_bal IN account.bal%type)
+is
+begin
+insert into account values(p_acno,p_name,p_bal);
+dbms_output.put_line('records inserted');
+end opening_account1;
+procedure closing_account1(p_acno IN account.acno%type)
+is
+begin
+delete from account where acno=p_acno;
+dbms_output.put_line('records deleted');
+end closing_account1;
+procedure withdraw_amt1(p_acno IN account.acno%type,p_amt IN number)
+is
+v_bal account.bal%type;
+begin
+select bal into v_bal from account where acno=p_acno;
+if v_bal<p_amt then
+raise_application_error(-20099,'insuficient balance');
+else
+update account set bal=bal-p_amt where acno=p_acno;
+dbms_output.put_line('amount debited in u r account');
+end if;
+end withdraw_amt1;
+procedure deposit_amt1(p_acno IN account.acno%type,p_amt IN number)
+is
+begin
+update account set bal=bal+p_amt where acno=p_acno;
+dbms_output.put_line('amount credited in u r account');
+end deposit_amt1;
+function balance_chk1(p_acno IN account.acno%type) return number
+is
+v_bal account.bal%type;
+begin
+select bal into v_bal from account where acno=p_acno;
+return v_bal;
+end balance_chk1;
+end;
+/
+...................--------------------------21-01-2023...................02-04-2023
+Date:29-11-2022:
+
+Trigger:
+
+*Trigger is a named PL/SQL Block.
+*It is a Block of statements.
+*It is block of statements that gets executed implicitly by the oracle when user submits DML/DDL Command.
+*Procedure must called.
+*We have no need to call trigger.
+*Types of triggers:
+a)Table level Trigger
+b)Schema/User level trigger
+c)Database level Trigger.
+
+*Note:Trigger is mainly used for 3 purposes:
+a)Can control the DMLS
+b)Can be used for auditing .
+c)Can be used to implement complex rules or data validation.
+*Example:
+We dnt want allow the user to perform DML operation on sunday.
+10 am to 4pm only we want to allow DML operations.
+
+*Procedure :To perform DML operation.
+*Trigger:
+To control DML operation.
+*Table level Trigger/[DML Trigger] 
+Syntax:
+---Create or replace trigger <Trigger_name>
+before/after Insert or update or delete--------Triggering event
+on <Table name>
+[For Each Row]..................Trigger level
+Declare
+variables
+begin
+statements
+end;
+/
+...........
+*Before Trigger:
+Trigger gets executed before DML operation.
+*After Trigger:
+Trigger gets executed after DML operation.
+*First DML operation executed then trigger gets executed.
+
+*Trigger levels:
+2 Levels:
+a)Statement level
+b)Row level
+............
+
+Statement level is default one.
+Trigger gets executed only once for a statement.
+Row level:
+Trigger gets executed once for each row.
+For each row command is used to defined it.
+Note:For each row in syntax is called row level triggers
+for each row not their in syntax is called statement level triggers.
+.........................
+Date:30-11-2022:
+
+*Example on statement level Triggers:
+Q:Create a trigger not to allow dml to perform dml operation on emp table on sunday.
+
+*
+Create or replace trigger tt1 before 
+insert or update or delete on emp
+begin
+if to_char(sysdate,'dy')='sun' then
+raise_application_error(-20050,'dmls not allowed on sunday');
+end if;
+end;
+/
+......................06-04-2023
+*Q:Create a trigger not to allow the user to perform dml on emp table as follows.
+a)From monday to Friday => before 10am & after 4pm don't allow.
+b)On Saturday =>before 10am & after 2pm don't allow.
+c)On sunday =>don't allow dml operation.
+
+Create or replace trigger tt2..........................
+before insert or update or delete 
+on emp
+declare
+weeknum number;
+hour number;
+begin
+weeknum:=to_char(sysdate,'d');
+Hour:=to_char(sysdate,'hh24');
+if weeknum between 2 and 6 and hour not between 10 and 16 then
+raise_application_error(-20060,'dml not allowed mon to fri not before 10am and after 4pm');
+elsif weeknum=7 and hour not between 10 and 14 then
+raise_application_error(-20061,'dmls not allowed before 10 and after 2pm on saturday');
+elsif weeknum=1 then
+raise_application_error(-20062,'dmls not allowed on sunday');
+end if;
+end;
+/
+...................................................................10-04-2023
+--DDL Triggers:
+create table schema_audit(ddl_date date,ddl_user varchar2(20),object_created varchar2(20),object_name varchar2(20),ddl_operation varchar2(20));
+
+
+create or replace trigger Hr_audit_tr.................................trigger should create in dba
+after ddl on SCHEMA
+begin
+insert into schema_audit values(sysdate,user,ora_dict_obj_type,ora_dict_obj_name,ora_sysevent);
+end;
+/
+................
+--dml Triggers
+
+Q:Create a trigger not to allow the user to update empno;
+
+create or replace trigger tt3 
+before update of empno
+on emp
+begin
+Raise_application_error(-20055,'empno cannot be update');
+end;
+/
+...................
+Q:Cannot update empno,salary:
+
+Create or replace trigger tt4 
+before update of empno,sal
+on emp
+begin
+raise_application_error(-20056,'cannot update empno ,salary');
+end;
+/
+...............
+Note:All aboves are examples of statement level triggers.
+...............
+*Statement level Trigger :
+For each statement trigger gets execute only once.
+*Row level Triggers:
+For each row trigger get execute only once.
+*Trigger is mainly used for 3 purposes .
+3 ways:
+*Control the dmls.
+*Implement the complex rules or data validation.
+*Can be used for auditing.
+..............
+*Implement the complex rules or data validation.
+:New & :Old variables:
+*are the blind variables.
+*are %rowtype variables.
+*cab be also called as psuedo records.
+*can be used in trigger only.
+*To access the table data in trigger use these bind variables.
+*Can be used in row level trigger only.
+:New,:Old
+*When we try to submit.
+...................
+Insert =>record copied into :new
+variable.
+Eg:
+insert into emp(empno,ename,sal) values(1020,'SAI',2500);
+:new
+...........
+Delete=>records copied into :old
+variable
+Ex:
+delete from emp where empno=1010;
+:old
+..................
+Update =>record will be copied into :old & :new variables.
+Ex:
+update emp set sal=sal+2000 where empno=1005;
+:old
+1005  James   clerk   6000
+:new
+1005 james clerk     8000
+....................
+Note:
+:new,:old can be used in row level triggers only.
+..................
+*Create the user to not allow the user to decrease the salary.
+
+Create or replace trigger tt5
+before update of sal
+on emp
+for each row
+begin
+if :new.sal<:old.sal then
+raise_application_error(-20055,'salary cannot decrease');
+end if;
+end;
+/
+...................
+Date:01-12-2022:
+Note:After Trigger:
+*when we delete automatically insert into emp_resign table.
+*delete from emp where empno=1004;
+
+Q:Create a trigger to insert a records in emp_resign table after deleting the record from emp table.
+
+create or replace trigger tt10 after delete
+on emp
+for each row
+begin
+insert into emp_resign values(:old.empno,:old.ename,:old.hiredate,sysdate);
+dbms_output.put_line('records deleted from emp and insert into emp_resign');
+end;
+/
+............................02-05-2023
+*Emp_audit:
+user_name
+opearation
+optime
+new_empno
+new_ename
+new_sal
+old_empno
+old_ename
+old_sal
+......
+*free defined key words.
+Inserting...T  F .....return boolean value
+updating f t f
+deleting f f t
+...............
+create or replace trigger tt11 
+after insert or update or delete
+on emp
+for each row
+declare
+op varchar2(10);
+begin
+If inserting then
+op:='insert';
+elsif updating then
+op:='update';
+elsif deleting then
+op:='delete';
+end if;
+Insert into emp_audit values(user,op,sysdate,:new.empno,:new.ename,:new.sal,:old.empno,:old.ename,:old.sal);
+dbms_output.put_line('record inserted in emp_audit');
+end;
+/
+..................
+*Types of triggers:
+a)Table level triggers(DML Triggers).
+b)Schema/User level Triggers(DDL Triggers);
+c)Database level Triggers
+................
+*Schema level Trigger (DDL Triggers):
+are used to control one user.
+*Database level Triggers:
+are used to control multiple users.
+.........
+Example on schema/user level:
+Trigger:
+Q:Create a trigger not allow the user to drop the objects (Oracle10am)
+*Schema level Trigger:
+DBA Create schema level 
+Trigger.
+Log in as DBA
+system/tarak143
+connected
+......
+create or replace trigger tt15
+before drop
+on C##ORACLE7AM.SCHEMA
+begin
+raise_application_error(-20055,'u cannot drop db objects');
+end;
+/
+...............
+drop user c##oracle7am cascade;
+
+Eg:
+drop table emp;
+...u cannot drop db objects...
+
+*Password change for users;
+
+Alter user c##oracle10am identified by tarak123;
+
+Create user c##oracle10am identified by tarak143;
+grant all privileges to c##oracle10am;
+................
+*System variable:
+a)ora_dict_obj_type
+b)ora_dict_obj_name
+c)ora_login_user
+*Ora_dict_obj_type
+eg:Capture object type
+[table,view,index]
+*Ora_dict_obj_name:
+eg:Capures object name
+[Table name,View name]
+*Ora_login_user:
+eg:Capture user name.
+Create or replace trigger tt20
+before drop
+on C##ORACLE6AM.SCHEMA
+begin
+if ora_dict_obj_type='TABLE' then
+raise_application_error(-20060,'u cannot drop tables');
+end if;
+end;
+/
+.................
+*Multi user control:
+*Create a trigger not to allow the users C##oracle7am,c##oracle10am,c##oracle6am
+Ora_login_user:
+...............
+Create or replace trigger tt26 
+before drop
+on DATABASE
+begin
+if ora_login_user in('C##ORACLE10AM','C##ORACLE7AM') then
+raise_application_error(-20055,'u cannot drop db objects');
+end if;
+end;
+/
+.........................
+Date:02-12-2022:
+create or replace trigger ttt1
+before drop 
+on DATABASE
+begin
+if Ora_login_user IN('C##ORACLE7AM','C##ORACLE10AM') and ora_dict_obj_type='TABLE' then
+Raise_application_error(-20052,'u cannot drop tables');
+end if;
+end;
+/
+..........................
+*Compund Trigger:
+*Introduced in Oracle 11g.
+*Is a set of triggers.
+*Used to define multiple triggers in one trigger .This is called compound trigger.
+a)Before statement
+b)After statement
+c)Before for each row
+d)after for each row
+................
+Syntax:
+create or replace trigger <name>
+for <Trigger Action>
+on <table_name>
+compound trigger
+before statement is
+begin
+//statements
+end before statement;
+before each row is
+//statement
+end beore each row;
+after statement is
+begin
+//statements
+end after statement;
+after each row is
+//statements
+end after each row;
+end;
+/
+..................................11-04-2023
+create or replace trigger tt10
+for update
+on emp
+COMPOUND TRIGGER
+before statement is
+begin
+dbms_output.put_line('before');
+end before statement;
+after statement is
+begin
+dbms_output.put_line('after');
+end after statement;
+before each row is
+begin
+dbms_output.put_line('before each row');
+end before each row;
+after each row is
+begin
+dbms_output.put_line('after each row');
+end after each row;
+end;
+/
+..............
+Date:03-12-2022:
+Note:
+a)Drop trigger <Trigger_name>;
+b)alter trigger t1 diable;
+c)alter trigger t1 enable;
+User_Triggers:
+All the user trigger maintain by user_triggers.
+...................................................
+*DYNAMIC SQL:
+Eg:n:=&table_name;
+truncate table n;
+.....
+static SQL:
+drop table emp;
+truncate table emp;
+................
+*Dynamic SQL:
+*SQL commands build at run time are called "Dynamic SQL".
+*When we don't know exact table name or field names at compliation time then we use 
+Dynamic SQL.
+*It can be used for DDL commands in PL/SQL programs.
+*"Execute Immediate" statement is used to execute the dynamic SQL.
+Ex:Execute Immediate 'Drop table'||n;
+n=emp
+drop table emp;
+.................
+create or replace procedure drop_table(n varchar2) is
+begin
+Execute Immediate 'drop table '||n;
+end;
+/
+...........................14-04-2023
+Execute drop_table('EMP');
+..................
+Create a procedure drop any kind of database object:
+create or replace procedure drop_object(t varchar2,n varchar2)
+is
+begin
+execute immediate 'drop'||' '||t||' '||n;
+dbms_output.put_line('db object drop');
+end;
+/
+.............................
+*Create a procedure to drop all views.
+
+Create or replace procedure drop_all_views 
+is
+cursor c1 is select view_name from user_views;
+begin
+for r in c1
+loop
+Execute Immediate 'Drop View'||' '||r.view_name;
+end loop;
+dbms_output.put_line('all views drop');
+end;
+/
+....................
+*Write a procedure to display all table names & no. of records of each table.
+Create or replace procedure record_counts is
+cursor c1 is select table_name from user_tables;
+s varchar2(300);
+c number(10);
+begin
+for r in c1
+loop
+s:='select count(*) from '||r.TABLE_NAME;
+Execute immediate s into c;
+dbms_output.put_line(rpad(r.TABLE_NAME,20)||' '||c);
+end loop;
+end;
+/
+..........................29-01-2023............15-04-2023
+*Utl_File package:_
+*"Utl_file" package provides functions & procedures to work with the files.
+*Members:
+a)fopen() Function=>used to open the file.
+b)put_line procedure=>write the data into file.
+c)Read_line procedure =>read the data.
+d)fclose=>procedure=>close the file.
+...............
+*Data type to work with file:
+File_type  data type
+*Fopen():used to create or open the file.
+*utl_file.fopen(Directory_object,file_name,filemode);
+*Directory_Object:
+*Is a database object.
+*It points to operating system Directory.
+..........
+*Fopen():Used to create or open the file.
+Utl_file.fopen(Directory_Object,file_name,file_mode);
+
+*Directory_Object:
+*It is database Object.
+*It points to operating system directory.
+*DBA Create it.
+Creating Directory Object:
+eg:Log in as dba.
+Create DIRECTORY C as 'E:/filedemo';
+Grant read,write on directory D1 to c##oracle6am;
+
+File_mode:
+w   write...............always open fresh file.
+R  Read
+A  Append.........To add data in existing file
+
+Eg:
+utl_file.fopen('D1','demo.txt','w');
+*To work with file data type is file_type
+f1 utl_file.file_type;-------f1 can hold file address
+................
+
+utl_file.fopen('D1','demo.txt','w');
+......
+F1:=utl_file.fopen('D1','demo.txt','w');
+
+If is exist it open exist file
+If file not exist it create & open file;
+*put_line()=>is procedure used write the data into file.
+utl_file.put_line(f1,'hello');.....to print file
+...........
+*Get_line()=> is a procedure used to read a line from file.
+utl_file.get_line(f1,s);
+
+*fclose=>
+utl_file.fclose(f1);
+..............used to close the file.
+*Write a program to create a file & write data into file:
+*Log IN as DBA 
+create directory d1 as 'E:/filedemo';
+
+Grant read,write on directory d1 to C##oracle6am;
+conn C##oracle6am/tarak143
+..............................23-04-2023
+*Date:03-12-2022:
+declare
+f1 utl_file.file_type;
+begin
+f1:=utl_file.fopen('D1','demo.txt','w');
+utl_file.put_line(f1,'hello');
+utl_file.put_line(f1,'have a nice day');
+utl_file.fclose(f1);
+dbms_output.put_line('data saved in file');
+end;
+/
+......................
+*To read data from file:
+declare
+f1 utl_file.file_type;
+s varchar2(100);
+begin
+f1:=utl_file.fopen('D1','demo.txt','r');
+utl_file.get_line(f1,s);
+dbms_output.put_line(s);
+utl_file.fclose(f1);
+end;
+/
+.............
+declare
+f1 utl_file.file_type;
+s varchar2(100);
+begin
+f1:=utl_file.fopen('D1','demo.txt','r');
+loop
+utl_file.get_line(f1,s);
+dbms_output.put_line(s);
+end loop;
+Exception
+when      no_data_found then
+utl_file.fclose(f1);
+end;
+/
+......................
+Q:Program to copy emp table data into file.
+declare
+f1 utl_file.file_type;
+cursor c1 is select empno,ename,sal from emp;
+s varchar2(500);
+begin
+f1:=utl_file.fopen('D1','emp.txt','w');
+for r in c1
+loop
+s:=r.empno||','||r.ename||','||r.sal;
+utl_file.put_line(f1,s);
+end loop;
+dbms_output.put_line('emp data copied in file');
+utl_file.fclose(f1);
+end;
+/
+.............24-04-2023
+Q:Program to copy emp data into excel file.
+Declare
+f1 utl_file.file_type;
+cursor c1 is select empno,ename,sal from emp;
+s varchar2(500);
+begin
+f1:=utl_file.fopen('D1','demo.csv','w');
+for r in c1
+loop
+s:=r.empno||','||r.ename||','||r.sal;
+utl_file.put_line(f1,s);
+end loop;
+dbms_output.put_line('emp data copied inexcel file');
+utl_file.fclose(f1);
+end;
+/
+..............
+Declare
+f1 utl_file.file_type;
+cursor c1 is select empno,ename,sal from emp;
+s varchar2(500);
+begin
+f1:=utl_file.fopen('D1','demo1.csv','w');
+for r in c1
+loop
+s:=r.empno||','||r.ename||','||r.sal;
+utl_file.put_line(f1,s);
+dbms_output.put_line(s);
+end loop;
+exception
+when no_data_found then
+utl_file.fclose(f1);
+end;
+/
+.......................
+Q:Program to copy emp table data into xml file.
+
+dbms_xmlgen.getxml
+dbms_xmlgen=>Package
+getxml()=>is a function it converts SQL command
+output will be converted in xml.
+.............
+declare 
+f1 utl_file.file_type;
+s clob;
+begin
+f1:=utl_file.fopen('D10','EMPDEMO.xml','w');
+s:=dbms_xmlgen.getxml('select empno,ename,sal from emp');
+utl_file.put_line(f1,s);
+dbms_output.put_line('emp data copied in xml file');
+utl_file.fclose(f1);
+end;
+/
+..............
+*xml
+Extensible markup language to transfer the data.
+*Easily transfer data into one system to another system.
+*different flat forms their
+eg:windows,Linux.
+eg:Different language.
+.....................
+*Reading data from file & inserting into table.
+decalre
+f1 utl_file.file_type;
+s varchar2(500);
+begin
+f1:=utl_file.fopen('D1','emp.txt','r');
+loop
+utl_file.get_line(f1,s);
+dbms_output.put_line(s);
+end loop;
+exception
+when no_data_found then
+utl_file.fclose(f1);
+end;
+/
+...........................
+declare
+f1 utl_file.file_type;
+s varchar2(100);
+v_empno emp123.empno%type;
+v_ename emp123.ename%type;
+v_sal emp123.sal%type;
+begin
+f1:=utl_file.fopen('D1','emp.txt','r');
+loop
+utl_file.get_line(f1,s);
+v_empno:=regexp_substr(s,'[^,]+',1,1);
+v_ename:=regexp_substr(s,'[^,]+',1,2);
+v_sal:=regexp_substr(s,'[^,]+',1,3);
+insert into emp123 values(v_empno,v_ename,v_sal);
+end loop;
+exception
+when no_data_found then
+utl_file.fclose(f1);
+end;
+/
+........................
+*Collections:
+Collection:
+Is a set of elements of same data type.
+*Every element is accessed using index.
+*Index can be of any type.
+*Index can be started at anywhere.
+*Associate Array[Index by Table];
+*Associate Array contains a Table of 2 columns:
+*Index can be unique.
+*Element can be duplicate.
+
+*Associative array[Index by table]:
+*To create associate array follow 
+2 steps:
+a)Define Associative array type.
+b)Declare variable of that type.
+.................
+Define Associative array type:
+syntax:
+Type <array_name> is Table of <element data_type> Index by <Index data_type>;
+*declare variable of that type:
+Declare variable
+syntax:
+var_name <Associative_array_type>;
+.................
+Q:Program:
+*To create a collection with integer.
+date_type:
+pls_integer
+or
+Binary_integer
+.................
+Declare
+Type num_array is Table of number Index by binary_integer;
+x num_array;
+begin
+for i in 1..5
+loop
+x(i):=i*10;
+end loop;
+for i in 1..5
+loop
+dbms_output.put_line(x(i));
+end loop;
+end;
+/
+.....................
+Declare
+type dept_array is table of varchar2(20)
+index by binary_integer;
+d dept_array;
+begin
+for i in 1..4
+loop
+select dname into d(i) from dept where deptno=i*10;
+end loop;
+for i in 1..4
+loop
+dbms_output.put_line(d(i));
+end loop;
+end;
+/
+.......................
+Bulk Collection:
+Example:
+Declare
+Type dept_array is table of varchar2(20) index by binary_integer;
+d dept_array;
+begin
+select dname bulk collect into d from dept;
+for i in 1..4
+loop
+dbms_output.put_line(d(i));
+end loop;
+end;
+/
+....................
+*Bulk Collect:
+To improve performance of data retrival we use bulk collect.
+*Program to create an array & hold names in the array.
+declare
+Type ename_array is table of varchar2(20) index by pls_integer;
+n ename_array;
+begin
+select ename bulk collect into n from emp;
+for i in n.first..n.last
+loop
+dbms_output.put_line(n(i));
+end loop;
+end;
+/
+..............
+We should retrive entire table emp%rowtype.
+
+Declare
+Type emp_array is Table of emp%rowtype index by binary_integer;
+n emp_array;
+begin
+select * bulk collect into n from emp;
+for i in n.first..n.last
+loop
+dbms_output.put_line(n(i).empno||' '||n(i).ename||' '||n(i).sal);
+end loop;
+end;
+/
+................
+Difference between Cursor & collection:
+Cursor:=
+*Fetches row by row.
+*Gives poor performance.
+*Moved forward only.
+*Random accessing is not posiable.
+*Sequence Accessing.
+*Occupy less space
+Collection:=
+*All rows fetches at a time.
+*Gives better performance.
+*Can move forward & backward.
+*Random accessing is posiable.
+*Random Accessing.
+*collection occupy more space.
+.....................
+*Program to update emp salaries increment by 1000;
+declare
+type empno_array is Table of number(4) index by binary_integer;
+eno empno_array;
+begin
+select empno bulk collect into eno from emp;
+for i in eno.first..eno.last
+loop
+update emp set sal=sal+1000 where empno=eno(i);
+end loop;
+dbms_output.put_line('records updated');
+end;
+/
+
+...................
+*For All:
+If we for All Bulk bind mechanism.
+*This program get execute faster then for loop.
+*Reduces number of context switches.
+*We can one statement that is DML only.
+*We have no need to write loop & end loop.
+...................
+Example:
+Declare
+Type empno_array is Table of number(4) index by binary_integer;
+eno empno_array;
+begin
+select empno bulk collect into eno from emp;
+forAll i in eno.First..eno.Last
+update emp set sal=sal+1000 where empno=eno(i);
+dbms_output.put_line('records updated');
+end;
+/
+.............................03-05-2023
+*Working with LOBS:
+LOB=>Large Object
+BFile=>Binary file
+Blob=>Binary large object files
+Internal lob
+.....................
+Date:04-12-2022:
+*Bfile,Blob=>
+Used to multimedia objects like
+images,audios,videos etc.
+*If we want maintain image path use Bfile.
+*If we want maintain image use blob.
+*Bfile file will be store out of database.
+*Blob file will be store within database.
+*Text files=>contain text
+*Binary contains=>binary data audio,video,images.
+................
+*Bfile:
+*used to store path of multimedia object.
+*External LOB(Large Object).
+...............
+create table customer3(cid number(4),cname varchar2(30),cphoto bfile)
+/
+*bfilename (dir_object,filename);
+
+E:\filename1.image
+('D1','Taj.jpg')
+*If we want get that image this path is open in front end application their it will display.Like java,.net.
+*create table customer4(cid number(4),cname varchar2(30),cphoto blob);
+*Blob:
+empty_blob()..............Insert null.....in blob
+*insert into customer4 values(1001,'bbb',empty_blob())
+/
+*..........
+*Blob:
+*Dbms_lob.open();.....to open the file.
+*dbms_lob.getlength();....size of file
+*dbms_lob.load from file();....load image into blob type variable.
+*dbms_lob.close();....to close the file
+.....................
+create or replace procedure update_photo1(id number,fn varchar2) 
+is
+s bfile;
+t blob;
+x number;
+begin
+s:=bfilename('D1',fn);
+select cphoto into t from customer1 where cid=id for update;
+dbms_lob.open(s,dbms_lob.lob_readonly);
+x:=dbms_lob.getlength(s);
+dbms_lob.loadfromfile(t,s,x);
+update customer1 set cphoto=t where cid=id;
+commit;
+dbms_lob.close(s);
+end;
+/
+.............
+select length(cphoto) from customer1;
+*Execute update_photo1(1001,'Taj.jpg');
+.......................
+select length(cphoto) from customer1;
+..........................
+*Partitions:
+We can divide Table into piece.
+Piece is called partician.
+*Using range partition.
+*Using list Partition.
+*If Table has large amount of data,its better to do the particians to improve the performance.
+1 year 11 months records only.
+1 Month update.
+..............
+*Partician Range:
+Eg:
+create table emp2(empno number(4),ename varchar2(30),sal number(7,2))
+partition by range (sal)
+(partition p1 values less than(2000),
+partition p2 values less than(5000),
+partition p3 values less than(maxvalue));
+
+......
+select * from emp2 partition(p3)
+/
+*.................
+create table emp_list(empno number(4),ename varchar2(30),job varchar2(30),sal number(7,2))
+partition by list (job)
+(partition p1 values('CLERK'),
+partition p2 values('MANAGER'),
+partition p3 values(DEFAULT))
+/
+..............
+select * from emp_list partition(p3)
+/
+..........................
+*With clause:
+
+with temp(avrg) as (select avg(sal) from emp)
+select empno,ename,sal,avrg from emp,temp
+/
+..............
+with temp(avrg) as (select avg(sal) from emp)
+select empno,ename,sal,avrg from emp,temp where emp.sal>temp.avrg
+/
+.......................
+*SQL Loader:=-----------------22-01-2023
+
+create table emp77(empno number(4),ename varchar2(30),sal number(7,2))
+/
+*Creating control file:
+
+Load data
+infile 'E:\filedemo\emp.txt'
+into Table emp77
+fields terminated by ","
+(empno,ename,sal);
+.......................
+Note:Create new file in c drive..
+
+c:\users\dell>cd\
+c:\>cd filesdemo
+c:\filesdemo>sqlldr userid=c##oracle6am/tarak143
+control=E:\filedemo1\emp.ctl
+12 rows successfully loaded.
+....................................
+04-12-2022...END.
+
+
+Database Backup:
+
+Action Plan:
+
+EXPORT/IMPORT(EXPORT/IMPDP):
+................................
+1.Create an user.
+2.Import some data for the schema.
+3.Take Export backup of the schema.
+4.drop the schema.
+5.Import the schema from the export backup.
+
+Steps:
+1.Create an user:
+..................
+create user c##test_02 identified by tarak123;
+grant connect,create session,resource to c##test_02;
+grant dba to c##test_02;
+......................
+2.Import some data for the schema.
+.............................................
+conn c##test_02/tarak123;
+CREATE TABLE EMP
+       (EMPNO NUMBER(4) NOT NULL,
+        ENAME VARCHAR2(10),
+        JOB VARCHAR2(9),
+        MGR NUMBER(4),
+        HIREDATE DATE,
+        SAL NUMBER(7, 2),
+        COMM NUMBER(7, 2),
+        DEPTNO NUMBER(2));
+
+INSERT INTO EMP VALUES
+        (7369, 'SMITH',  'CLERK',     7902,
+        TO_DATE('17-DEC-1980', 'DD-MON-YYYY'),  800, NULL, 20);
+INSERT INTO EMP VALUES
+        (7499, 'ALLEN',  'SALESMAN',  7698,
+        TO_DATE('20-FEB-1981', 'DD-MON-YYYY'), 1600,  300, 30);
+INSERT INTO EMP VALUES
+        (7521, 'WARD',   'SALESMAN',  7698,
+        TO_DATE('22-FEB-1981', 'DD-MON-YYYY'), 1250,  500, 30);
+INSERT INTO EMP VALUES
+        (7566, 'JONES',  'MANAGER',   7839,
+        TO_DATE('2-APR-1981', 'DD-MON-YYYY'),  2975, NULL, 20);
+INSERT INTO EMP VALUES
+        (7654, 'MARTIN', 'SALESMAN',  7698,
+        TO_DATE('28-SEP-1981', 'DD-MON-YYYY'), 1250, 1400, 30);
+INSERT INTO EMP VALUES
+        (7698, 'BLAKE',  'MANAGER',   7839,
+        TO_DATE('1-MAY-1981', 'DD-MON-YYYY'),  2850, NULL, 30);
+INSERT INTO EMP VALUES
+        (7782, 'CLARK',  'MANAGER',   7839,
+        TO_DATE('9-JUN-1981', 'DD-MON-YYYY'),  2450, NULL, 10);
+INSERT INTO EMP VALUES
+        (7788, 'SCOTT',  'ANALYST',   7566,
+        TO_DATE('09-DEC-1982', 'DD-MON-YYYY'), 3000, NULL, 20);
+INSERT INTO EMP VALUES
+        (7839, 'KING',   'PRESIDENT', NULL,
+        TO_DATE('17-NOV-1981', 'DD-MON-YYYY'), 5000, NULL, 10);
+INSERT INTO EMP VALUES
+        (7844, 'TURNER', 'SALESMAN',  7698,
+        TO_DATE('8-SEP-1981', 'DD-MON-YYYY'),  1500, NULL, 30);
+INSERT INTO EMP VALUES
+        (7876, 'ADAMS',  'CLERK',     7788,
+        TO_DATE('12-JAN-1983', 'DD-MON-YYYY'), 1100, NULL, 20);
+INSERT INTO EMP VALUES
+        (7900, 'JAMES',  'CLERK',     7698,
+        TO_DATE('3-DEC-1981', 'DD-MON-YYYY'),   950, NULL, 30);
+INSERT INTO EMP VALUES
+        (7902, 'FORD',   'ANALYST',   7566,
+        TO_DATE('3-DEC-1981', 'DD-MON-YYYY'),  3000, NULL, 20);
+INSERT INTO EMP VALUES
+        (7934, 'MILLER', 'CLERK',     7782,
+        TO_DATE('23-JAN-1982', 'DD-MON-YYYY'), 1300, NULL, 10);
+
+CREATE TABLE DEPT
+       (DEPTNO NUMBER(2),
+        DNAME VARCHAR2(14),
+        LOC VARCHAR2(13) );
+
+INSERT INTO DEPT VALUES (10, 'ACCOUNTING', 'NEW YORK');
+INSERT INTO DEPT VALUES (20, 'RESEARCH',   'DALLAS');
+INSERT INTO DEPT VALUES (30, 'SALES',      'CHICAGO');
+INSERT INTO DEPT VALUES (40, 'OPERATIONS', 'BOSTON');
+
+CREATE TABLE SALGRADE
+        (GRADE NUMBER,
+         LOSAL NUMBER,
+         HISAL NUMBER);
+
+INSERT INTO SALGRADE VALUES (1,  700, 1200);
+INSERT INTO SALGRADE VALUES (2, 1201, 1400);
+INSERT INTO SALGRADE VALUES (3, 1401, 2000);
+INSERT INTO SALGRADE VALUES (4, 2001, 3000);
+INSERT INTO SALGRADE VALUES (5, 3001, 9999);
+
+COMMIT;
+
+...
+select owner,object_name,object_type from dba_objects where owner='C##TEST_02' and object_type='TABLE'
+/
+
+col owner for a10
+col object_name for a20
+
+3.Take Export backup of the schema.
+..................................
+Create a directory:
+...............
+create or replace directory directory_name as 'path_name';
+create or replace directory EXPDP as 'C:export_bkp';
+grant read,write on directory expdp to c##test_02;
+select name from v$database;
+select * from dba_directories;
+
+nohup expdp  directory-EXPDP dumpfile=c##test_02.dmp logfile=_import_c##test_02_bkp.log schemas=C##TEST_02 &
+ trail-02f c##test_02_bkp.log;----------pending
+conn sys as sysdba
+
+to enable
+archive log list;--diable
+shutdown immediate
+startup mount
+alter database archivelog;
+alter database open;
+--database altered
+
+Let see if archivelog is enable
+
+archive log list;
+---enable
+
+RMAN Backup & Recovery in Oracle
+select tablespace_name from dba_tablespaces;
+show con_name;
+select file_name from dba_data_files;
+desc dba_data_files;
+select file_name,file_id from dba_data_files;
+column file_name for a70
+select file_name,file_id from dba_data_files;
+host
+--now in command prompt---C:\Users\DELL>
+C:\Users\DELL>rman
+connect target /
+exit
+rman connect target system
+password:tarak123
+connected-----
+report schema;--------we need to see;
+
+list backup;
+--no backup available
+backup tablespace users;
+rman exit
+C:\Users\DELL>sqlplus /nolog
+sql>conn sys as sysdba
+connected
+show parameter db_recover;
+alter system set db_recovery_file_dest='f:\raju\';---we cannot use without db recovery file
+host rman
+rman>backup datafile 7;
+....................
+archive log list;
+
+select name from v$controlfile;
+desc v$log;
+select group#,members,sequence# from v$log;
+select group#,members,sequence#,status from v$log;----current
+desc v$archived_log;
+......................
+Export/Import:
+create user c##mark identified by mark123 default tablespace users temporary tablespace temp quota unlimited on users;
+grant create table,create session to c##mark;
+grant datapump_exp_full_database to c##mark;----export
+create directory mydir as 'e:\exps\';
+ grant read,write on directory mydir to c##mark;
+
+sql>host
+
+C:\Users\DELL>expdp c##mark/mark123 tables=sample directory=mydir dumpfile=sample_table.dmp
+-------------successfully updated.
+C:\Users\DELL>exit
+sql>conn sys as sysdba
+password:
+sql>create user c##steva identified by steva default tablespace users quota unlimited on users;
+grant create table,create session to c##steva;
+grant read,write on directory mydir to c##steva;
+grant datapump_imp_full_database to c##steva;
+grant datapump_imp_full_database to c##mark,c##steva;
+select table_name from user_tables;
+host
+C:\Users\DELL>impdp c##mark/mark123 tables=sample directory=mydir dumpfile=sample_table.dmp remap_schema=c##mark:c##steva remap_tablespace=users:users
+
+............successfully
+
+Practice:
+create user c##sachin identified by sachin default tablespace users quota unlimited on users;
+create user c##virat identified by virat default tablespace sysaux quota unlimited on sysaux;
+
+impdp c##sachin/sachin tables=emp,salgrade,dept directory=mydir dumpfile=sample2_tables.dmp remap_schema=c##sachin:c##virat remap_tablespace=users:sysaux
+
+........................
+sql>
+select * from emp as of timestamp
+   to_timestamp('2023_02_05 00:05:00','yyyy_mm_dd hh24:mi:ss');
+
+select * from dept as of timestamp
+   to_timestamp('2023_02_05 00:05:00','yyyy_mm_dd hh24:mi:ss');
+
+insert into dept select * from dept as of timestamp
+   to_timestamp('2023_02_05 00:05:00','yyyy_mm_dd hh24:mi:ss');
+
+show parameter undo_ret
+....
+select *,versions_operation,versions_starttime from emp versions between timestamp to_timestamp('2023-02-05 00:30:00','yyyy-mm-dd hh24:mi:ss')
+and to_timestamp('2023-02-05 00:40:00','yyyy-mm-dd hh24:mi:ss');
+
+
+...........................
+
+Export/Import (EXPDP/IMPDPD):SCHEMA data:
+...........................
+1.Create an User.
+2.Import some data for the schema.
+3.Take export backup of the schema.
+4.drop the schema.
+5.Import the schema from the export backup.
+
+Steps:
+
+1.Create an User.
+create directory myd as 'f:\backupdata\';
+create user c##test_03 identified by test03 default tablespace users quota unlimited on users;
+grant connect,dba,create session,resource to c##test_03;
+grant read,write on directory myd to c##test_03;
+grant datapump_imp_full_database to c##test_03;
+grant datapump_imp_full_database to c##test_03;
+
+2.Import some data for the schema.
+
+
+CREATE TABLE EMP
+       (EMPNO NUMBER(4) NOT NULL,
+        ENAME VARCHAR2(10),
+        JOB VARCHAR2(9),
+        MGR NUMBER(4),
+        HIREDATE DATE,
+        SAL NUMBER(7, 2),
+        COMM NUMBER(7, 2),
+        DEPTNO NUMBER(2));
+
+INSERT INTO EMP VALUES
+        (7369, 'SMITH',  'CLERK',     7902,
+        TO_DATE('17-DEC-1980', 'DD-MON-YYYY'),  800, NULL, 20);
+INSERT INTO EMP VALUES
+        (7499, 'ALLEN',  'SALESMAN',  7698,
+        TO_DATE('20-FEB-1981', 'DD-MON-YYYY'), 1600,  300, 30);
+INSERT INTO EMP VALUES
+        (7521, 'WARD',   'SALESMAN',  7698,
+        TO_DATE('22-FEB-1981', 'DD-MON-YYYY'), 1250,  500, 30);
+INSERT INTO EMP VALUES
+        (7566, 'JONES',  'MANAGER',   7839,
+        TO_DATE('2-APR-1981', 'DD-MON-YYYY'),  2975, NULL, 20);
+INSERT INTO EMP VALUES
+        (7654, 'MARTIN', 'SALESMAN',  7698,
+        TO_DATE('28-SEP-1981', 'DD-MON-YYYY'), 1250, 1400, 30);
+INSERT INTO EMP VALUES
+        (7698, 'BLAKE',  'MANAGER',   7839,
+        TO_DATE('1-MAY-1981', 'DD-MON-YYYY'),  2850, NULL, 30);
+INSERT INTO EMP VALUES
+        (7782, 'CLARK',  'MANAGER',   7839,
+        TO_DATE('9-JUN-1981', 'DD-MON-YYYY'),  2450, NULL, 10);
+INSERT INTO EMP VALUES
+        (7788, 'SCOTT',  'ANALYST',   7566,
+        TO_DATE('09-DEC-1982', 'DD-MON-YYYY'), 3000, NULL, 20);
+INSERT INTO EMP VALUES
+        (7839, 'KING',   'PRESIDENT', NULL,
+        TO_DATE('17-NOV-1981', 'DD-MON-YYYY'), 5000, NULL, 10);
+INSERT INTO EMP VALUES
+        (7844, 'TURNER', 'SALESMAN',  7698,
+        TO_DATE('8-SEP-1981', 'DD-MON-YYYY'),  1500, NULL, 30);
+INSERT INTO EMP VALUES
+        (7876, 'ADAMS',  'CLERK',     7788,
+        TO_DATE('12-JAN-1983', 'DD-MON-YYYY'), 1100, NULL, 20);
+INSERT INTO EMP VALUES
+        (7900, 'JAMES',  'CLERK',     7698,
+        TO_DATE('3-DEC-1981', 'DD-MON-YYYY'),   950, NULL, 30);
+INSERT INTO EMP VALUES
+        (7902, 'FORD',   'ANALYST',   7566,
+        TO_DATE('3-DEC-1981', 'DD-MON-YYYY'),  3000, NULL, 20);
+INSERT INTO EMP VALUES
+        (7934, 'MILLER', 'CLERK',     7782,
+        TO_DATE('23-JAN-1982', 'DD-MON-YYYY'), 1300, NULL, 10);
+
+CREATE TABLE DEPT
+       (DEPTNO NUMBER(2),
+        DNAME VARCHAR2(14),
+        LOC VARCHAR2(13) );
+
+INSERT INTO DEPT VALUES (10, 'ACCOUNTING', 'NEW YORK');
+INSERT INTO DEPT VALUES (20, 'RESEARCH',   'DALLAS');
+INSERT INTO DEPT VALUES (30, 'SALES',      'CHICAGO');
+INSERT INTO DEPT VALUES (40, 'OPERATIONS', 'BOSTON');
+
+CREATE TABLE SALGRADE
+        (GRADE NUMBER,
+         LOSAL NUMBER,
+         HISAL NUMBER);
+
+INSERT INTO SALGRADE VALUES (1,  700, 1200);
+INSERT INTO SALGRADE VALUES (2, 1201, 1400);
+INSERT INTO SALGRADE VALUES (3, 1401, 2000);
+INSERT INTO SALGRADE VALUES (4, 2001, 3000);
+INSERT INTO SALGRADE VALUES (5, 3001, 9999);
+
+COMMIT;
+................
+ select owner,object_name,object_type from dba_objects where owner='C##TEST_03' and object_type='TABLE';
+column owner for a10;
+select * from dba_directories;
+C:\Users\DELL>expdp system/tarak123 directory=myd dumpfile=TEST_03.dmp logfile=test_03_bkp.log schemas=C##TEST_03
+................successfully taken backup of schema
+exit
+sql>conn system/tarak123
+connected
+sql>drop user c##test_03 cascade;
+dropped
+select username,account_status from dba_users where username like '%C##TEST_03%';
+no rows
+
+create user c##test_03 identified by test03 default tablespace users quota unlimited on users;
+grant connect,dba,create session,resource to c##test_03;
+grant read,write on directory myd to c##test_03;
+grant datapump_imp_full_database to c##test_03;
+grant datapump_imp_full_database to c##test_03;
+C:\Users\DELL>impdp system/tarak123 directory=myd dumpfile=TEST_03.dmp logfile=test_03_bkp1.log schemas=C##TEST_03
+-------------successfully updated
+
+
+
+
+
+
+C:\Users\DELL>expdp system/tarak123 directory=myd1 dumpfile=ORACLE6AM.dmp logfile=oracle6am_bkp1.log schemas=C##ORACLE6AM
+..................successfully completed
+
+C:\Users\DELL>impdp system/tarak123 directory=myd1 dumpfile=ORACLE6AM.dmp logfile=oracle6am_bkp111.log remap_schema=c##ORACLE6AM:C##SHAUNMUKH remap_tablespace=users:users
+
+
+.......................
+
+*Data Pump:
+Data Pump is introduced in 10g version on onwards.
+Data Pump is comes with 2 Tools 
+1.EXPDP
+2.IMPDP
+These tools are mainly used for exporting & Importing data.
+Move the data one place to another place .One location to another location.
+Example :One database development development server to move production server.
+I want to move the data from QA server.
+I want to move the data windows OS to Uniquex OS.
+One platform to another platform.
+So we use these tools.
+Before 10g version also we use these tools name are
+a.EXP
+b.IMP
+Difference means performance.
+Expdp & Impdp gives better performance then EXP & IMP.
+1.EXPDPD:
+Database to the dump file.
+If we have file we can move from one place to another place.
+Using this tool we can copy the data from Oracle to dump file.
+
+Syntax:=
+EXPDP UN/PWD DIRECTORY=DIR OBJ NAME DUMPFILE=FILENAME [OPTIONS]
+
+We will do Export & Import in DBA.
+
+EXPDP SYSTEM/tarak123
+DIRECTORY=DIR
+dumpfile=ABC.DMP
+FULL=Y
+
+
+
+EXPDP SYSTEM/tarak123
+DIRECTORY=D33
+dumpfile=OVERALL.DMP
+FULL=Y----------------copy full data
+---------------successfully copied data into dumpfile.
+
+EXPDP SYSTEM/tarak123
+DIRECTORY=D33
+dumpfile=OVERALL2.DMP
+logfile=OVERALL_DT2.LOG
+SCHEMAS=C##ORACLE6AM----------------if we drop user then create new user
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
